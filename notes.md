@@ -24,6 +24,75 @@ Big O notation (O): worst case complexity
 Omega notation (Ω) : best case complexity
 Theta notation (Θ) : average case complexity
 
+
+Upper Bound (Big O): The maximum time or space an algorithm will need. It's the worst-case scenario. 
+
+Lower Bound (Omega): The minimum time or space an algorithm will need. It's the best-case scenario.
+
+Tight Bound (Theta): The exact time or space an algorithm will need on average. 
+
+ex--
+
+```javascript
+function earlyExitSearch(array, target) {
+    if (array.length === 0) return -1;
+    if (array[0] === target) return 0;
+    for (let i = 1; i < array.length; i++) {
+        if (array[i] === target) {
+            return i;
+        }
+    }
+    return -1;
+}
+```
+
+### Bounds for This Algorithm
+
+1. **Worst-case (Big O)**:
+   - **O(n)**: The target element is at the last position or not in the array at all. The loop runs through the entire array.
+
+2. **Average-case (Theta)**:
+   - **Θ(n/2)**: On average, the target element is somewhere in the middle of the array. The loop runs through about half the array.
+
+3. **Best-case (Omega)**:
+   - **Ω(1)**: The target element is the very first element. The loop finds it immediately in the initial check.
+
+In this example, we have:
+- **Worst-case (O(n))**: Linear time.
+- **Average-case (Θ(n/2))**: Half-linear time.
+- **Best-case (Ω(1))**: Constant time.
+
+
+
+so basically Ω(1) & O(1) are different
+
+- **Ω(1)**: Indicates that the algorithm's lower bound (best-case) is constant time. This means that in the best-case scenario, the algorithm will take a constant amount of time to complete, regardless of the input size.
+  
+- **O(1)**: Indicates that the algorithm's upper bound (worst-case) is constant time. This means that in the worst-case scenario, the algorithm will still take a constant amount of time to complete, regardless of the input size.
+
+So, while both **Ω(1)** and **O(1)** describe constant time, they apply to different scenarios:
+
+- **Ω(1)**: Best-case scenario.
+- **O(1)**: Worst-case scenario.
+
+### Example 
+
+```javascript
+function checkFirstElement(array, target) {
+    return array[0] === target;
+}
+```
+
+For this function:
+- **Best-case (Ω(1))**: If the array is empty or the first element matches the target, the function completes in constant time.
+- **Worst-case (O(1))**: Even in the worst case (when the first element does not match), the function still completes in constant time.
+
+In this case, both the best-case and worst-case complexities are constant, so:
+- **Ω(1)** and **O(1)** both apply, indicating constant time.
+
+However, for more complex algorithms, the best-case and worst-case complexities can be different, necessitating the use of different notations to describe their performance accurately in various scenarios.
+
+
 ### time complexity
 
 -- we can not calculate absoulte running time of an algoritm, so what we do-- count the number of times a statement executes based on the input size.
