@@ -93,6 +93,44 @@ In this case, both the best-case and worst-case complexities are constant, so:
 However, for more complex algorithms, the best-case and worst-case complexities can be different, necessitating the use of different notations to describe their performance accurately in various scenarios.
 
 
+### few tricky things
+
+- **O(n/2) is equal to O(n)**: This is because we ignore constant factors in Big O notation. Dividing by 2 is just a constant, so it doesn't change the overall rate of growth.
+
+- **O(√n) is not equal to O(n)**: This is because **√n** grows much slower than **n**. When comparing growth rates, if one grows significantly slower, we cannot consider them equivalent.
+
+So, if something grows much slower than **n** (like **√n**), we do not treat it as **O(n)**. However, if the difference is just a constant factor (like **n/2**), we do treat it as **O(n)**.
+
+  -- another ex-
+```javascript
+function isPrime(n) {
+  if (n < 2) return false;
+  for (let i = 2; i <= n / 2; i++) {
+    if (n % i === 0) {
+      return false;
+    }
+  }
+  return true;
+}
+```
+
+### Best-case Complexity (Ω)
+- **Ω(1)**: This occurs if `n` is less than 2 or if `n` is divisible by 2 (for example, `n = 4`). The function returns immediately after a few checks.
+
+### Average-case Complexity (Θ)
+- **Θ(n/4)**: On average, if `n` is not a prime number, the loop will find a divisor around halfway through its range. However, since constants are ignored in Big O notation, this simplifies to **Θ(n)**.
+
+### Worst-case Complexity (O)
+- **O(n/2)**: This occurs if `n` is a prime number. The loop will run through all numbers from 2 to `n/2` without finding a divisor.
+
+However, since we generally omit constants in Big O notation, **O(n/2)** simplifies to **O(n)**.
+
+### Corrected Analysis
+- **Best-case (Ω)**: Ω(1)
+- **Average-case (Θ)**: Θ(n)
+- **Worst-case (O)**: O(n)
+
+
 ### time complexity
 
 -- we can not calculate absoulte running time of an algoritm, so what we do-- count the number of times a statement executes based on the input size.
@@ -146,5 +184,230 @@ shift/unshift/concat/slice/splice - time complexity- O(n)
 forEach/map/filter/reduce - time complexity- O(n)
 (if you use these methods and the callback fun also contain loop then the time complexity will be quadratic)
 
+### O(logn) vs O(n/2)
+function powerOfTwo(n) {
+  if (n < 1) return false;
+
+  while (n > 1) {
+    if (n % 2 !== 0) {
+      return false;
+    }
+    n /= 2;
+    // console.log(n)
+  }
+  return true;
+}
+
+- O(logn)
+
+function isPrime(n) {
+  if (n < 2) return false;
+  for (let i = 2; i <= n / 2; i++) {
+    if (n % i === 0) {
+      return false;
+    }
+  }
+  return true;
+}
+
+- O(n/2)
+
+### Dividing by 2 Each Time
+
+- **What happens:** Each time, we divide \( n \) by 2.
+- **Example:** Start with 16. 
+  - 16 / 2 = 8
+  - 8 / 2 = 4
+  - 4 / 2 = 2
+  - 2 / 2 = 1
+- **Steps:** This took 4 steps (which is \( \log_2(16) \)).
+- **Conclusion:** It takes \( O(\log n) \) steps to reduce \( n \) to 1.
+
+### Multiplying by 2 Each Time
+
+- **What happens:** Each time, we multiply \( i \) by 2.
+- **Example:** Start with 2, aim to reach 16.
+  - 2 * 2 = 4
+  - 4 * 2 = 8
+  - 8 * 2 = 16
+  
+  
+
+- **Steps:** This took 4 steps (which is \( \log_2(16) \)).
+
+- **Conclusion:** It takes \( O(\log n) \) steps to reach \( n \) by multiplying by 2.
 
 
+
+### Conclusion:
+
+- **The loop runs \( O(\log n) \) because it takes logarithmic steps (multiplying by 2) to reach or exceed \( n \).**
+
+
+
+So basically, if I give 512 as input for `powerOfTwo`, the statements inside the loop will execute at most 9 times. But if I provide a number close to 512 that is prime, like 509, to `isPrime`, the statements inside the loop will run at most 253 times. This is the difference: this is why `isPrime` is linear \( O(n) \), and `powerOfTwo` is \( O(\log n) \). In `powerOfTwo`, in every iteration, \( n \) gets divided by 2, so the number of times the statements execute is much fewer than \( n \). That is why it is \( O(\log n) \). But in the case of `isPrime`, the loop will run \( n/2 \) times. In every iteration, the loop keeps executing until it reaches \( n/2 \). It does not reduce \( n \) by 2 in every iteration like `powerOfTwo`. That is why `isPrime` is \( O(n) \): as \( n \) increases, the statements' execution also increases linearly. But in the case of `powerOfTwo`, when \( n \) increases, the statements' execution increases at a much slower rate, precisely \( \log_2(n) \) because \( n \) is divided by 2 in every iteration. So if there is a loop, it is mostly \( O(n) \) complexity, but if there is a loop and in every iteration \( n \) is reduced by half, then it is \( O(\log n) \). 
+
+
+- **If a loop reduces  n  by dividing by 2 each time, it’s \( O(\log n) \).**  
+- **Dividing by 2:** \( O(\log n) \) because the steps needed to reach 1 are logarithmic.
+
+- **If a loop increases by multiplying by 2 each time, it’s also \( O(\log n) \).
+- **Multiplying by 2:** \( O(\log n) \) because the steps needed to reach \( n \) are logarithmic. 
+
+so, 
+If the loop multiplies \( i \) by 2 each iteration (\( i *= 2 \)), this means \( i \) increases exponentially (2, 4, 8, 16, ...). That is why the time complexity is \( O(\log n) \). Similarly, if \( n \) is divided by 2 in each iteration, then it also reduces exponentially (16, 8, 4, 2). That is why in that case, the time complexity is also \( O(\log n) \).
+In both scenarios (multiplying by 2 or dividing by 2), the change is exponential, leading to a logarithmic time complexity \( O(\log n) \).
+
+so, Both cases are \( O(\log n) \) because the number of steps grows logarithmically with \( n \). because
+In both cases, whether through multiplying or dividing, we are reducing the range that the loop would otherwise run through. This reduction in range happens at a logarithmic rate. That is why in both cases, the time complexity is \( O(\log n) \).
+
+### what if i would change the loop to \( i++ \)
+  - The loop increments \( i \) by 1 each iteration (`i++`).
+  - This means \( i \) increases linearly (2, 3, 4, 5, ...).
+  - The loop runs from 2 up to \( n \) linearly.
+  because the range of the loop does not get reduced exponentially; instead, it increases linearly.making the time complexity \( O(n) \).
+
+
+
+#### Hypothetical Change explation:
+
+```javascript
+function powerOfTwo(n) {
+  if (n === 1) return true;
+  for (let i = 2; i <= n; i++) {
+    if (i === n) {
+      return true;
+    }
+  }
+  return false;
+}
+```
+
+### Explanation of Hypothetical Code:
+- **Changed Behavior:** 
+  - The loop increments \( i \) by 1 each iteration (`i++`).
+  - This means \( i \) increases linearly (2, 3, 4, 5, ...).
+  - The loop runs from 2 up to \( n \) linearly.
+
+### Time Complexity Analysis:
+- **New Behavior:** 
+  - Since \( i \) increases by 1 each time, the loop will iterate roughly \( n - 2 \) times.
+  - This results in a linear time complexity \( O(n) \).
+
+### Conclusion:
+- **Correct Understanding:**
+
+  - because the range of the loop does not get reduced exponentially; instead, it increases linearly.
+
+so, if i would change the loop to \( i++ \), the range the loop runs through would not get reduced at a logarithmic rate, making the time complexity \( O(n) \).
+!!!
+
+
+
+
+---
+
+
+## O(logn) vs O(n) vs O(n/2) vs O(sqrt of n)
+
+
+### Functions:
+
+1. **\(O(\log n)\)**
+   ```javascript
+   function logN(n) {
+     let count = 0;
+     for (let i = 2; i <= n; i *= 2) {
+       count++;
+     }
+     return count;
+   }
+   ```
+
+2. **\(O(\sqrt{n})\)**
+   ```javascript
+   function sqrtN(n) {
+     let count = 0;
+     for (let i = 2; i <= Math.sqrt(n); i++) {
+       count++;
+     }
+     return count;
+   }
+   ```
+
+3. **\(O(n/2)\)**
+   ```javascript
+   function nDiv2(n) {
+     let count = 0;
+     for (let i = 0; i < n / 2; i++) {
+       count++;
+     }
+     return count;
+   }
+   ```
+
+4. **\(O(n)\)**
+   ```javascript
+   function linearN(n) {
+     let count = 0;
+     for (let i = 0; i < n; i++) {
+       count++;
+     }
+     return count;
+   }
+   ```
+
+### Code to Run All Functions:
+
+```javascript
+let n = 512;
+
+let logNCount = logN(n);
+let sqrtNCount = sqrtN(n);
+let nDiv2Count = nDiv2(n);
+let linearNCount = linearN(n);
+
+```
+powerOfTwo Execution:
+
+
+isPrime Execution:
+
+
+Total iterations: 22 (square root steps).
+### Expected Output:
+- **\(O(\log n)\):**
+  - Number of iterations: \(\log base 2(512) = 9\)
+  - `O(log n) count: 9`
+  here Starts with i = 2 and multiplies by 2 each time.
+  Values of i: 2, 4, 8, 16, 32, 64, 128, 256, 512.
+  Total iterations: 9 (logarithmic steps).
+  
+- **\(O(\sqrt{n})\):**
+  - Number of iterations: \(\sqrt{512} \approx 22.6\)
+  - `O(sqrt n) count: 22`
+  here Starts with i = 2 and increments by 1 each time until sqrt(512).
+  sqrt of 512 ≈ 22.6 so the loop runs up to 22.
+
+- **\(O(n/2)\):**
+  - Number of iterations: \(512 / 2 = 256\)
+  - `O(n/2) count: 256`
+
+- **\(O(n)\):**
+  - Number of iterations: \(512\)
+  - `O(n) count: 512`
+
+### Explanation:
+- **\(O(\log n)\):**
+  - Increases logarithmically. Smallest number of iterations.
+  
+- **\(O(\sqrt{n})\):**
+  - Increases more quickly than \(\log n\) but less than \(n\).
+
+- **\(O(n/2)\):**
+  - Increases linearly, but with half the number of iterations of \(O(n)\).
+
+- **\(O(n)\):**
+  - Increases linearly. Largest number of iterations.
+
+This comparison shows how different time complexities scale with input size \(n\). \(O(\log n)\) grows the slowest, followed by \(O(\sqrt{n})\), then \(O(n/2)\), and \(O(n)\) grows the fastest. 
