@@ -411,3 +411,13 @@ Total iterations: 22 (square root steps).
   - Increases linearly. Largest number of iterations.
 
 This comparison shows how different time complexities scale with input size \(n\). \(O(\log n)\) grows the slowest, followed by \(O(\sqrt{n})\), then \(O(n/2)\), and \(O(n)\) grows the fastest. 
+
+
+### callstack & function calls
+
+1. **Function Call**: When a function is called, it is added to the call stack.
+2. **Execution**: The function runs its code.
+3. **Nested Function Call**: If the function calls another function, the new function is added to the call stack.
+4. **Function Finish**: When a function finishes (reaches its closing `}`), it is removed from the call stack.
+5. **Return to Caller**: Execution goes back to the next line after the function call in the calling function. Whether it is a return statement or other statements, it starts executing those.
+6. **No More Code**: If there is no more code to execute in the calling function, execution control goes to the closing bracket `}` of the calling function, and it is removed from the call stack.
