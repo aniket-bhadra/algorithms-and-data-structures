@@ -421,3 +421,112 @@ This comparison shows how different time complexities scale with input size \(n\
 4. **Function Finish**: When a function finishes (reaches its closing `}`), it is removed from the call stack.
 5. **Return to Caller**: Execution goes back to the next line after the function call in the calling function. Whether it is a return statement or other statements, it starts executing those.
 6. **No More Code**: If there is no more code to execute in the calling function, execution control goes to the closing bracket `}` of the calling function, and it is removed from the call stack.
+
+
+
+### recursion
+function fib(n) {
+  if (n < 2) return n;
+  return fib(n - 1) + fib(n - 2);
+}
+
+const result2 = fib(4);
+// console.log(result2);
+
+#### Memoization
+function fibon(n, memory = {}) {
+  if (n < 2) return n;
+  if (memory[n]) return memory[n];
+  
+  memory[n] = fibon(n - 1, memory) + fibon(n - 2, memory);
+  console.log(memory);
+  return memory[n];
+}
+
+console.log(fibon(4));
+
+**When the initial function call is made with the `memory` object, all subsequent recursive calls share this same `memory` object. The memory object in RAM keeps its state for all recursive calls.**
+**so, Whenever a function updates the memory object, the next function call uses the latest updated memory object.**
+
+
+### Detailed Step-by-Step Explanation
+Sure! Let's break down the code step by step for `fibon(4)`.
+
+### Initial Call
+1. **Input**: `fibon(4, {})`
+2. **Function Call Stack**: `fibon(4)`
+3. **Condition**: `n < 2` is `false`, `memory[4]` is `undefined`.
+4. **Action**: Compute `fibon(3, {}) + fibon(2, {})`.
+
+### First Recursive Call: `fibon(3, {})`
+1. **Input**: `fibon(3, {})`
+2. **Function Call Stack**: `fibon(4) -> fibon(3)`
+3. **Condition**: `n < 2` is `false`, `memory[3]` is `undefined`.
+4. **Action**: Compute `fibon(2, {}) + fibon(1, {})`.
+
+### Second Recursive Call: `fibon(2, {})`
+1. **Input**: `fibon(2, {})`
+2. **Function Call Stack**: `fibon(4) -> fibon(3) -> fibon(2)`
+3. **Condition**: `n < 2` is `false`, `memory[2]` is `undefined`.
+4. **Action**: Compute `fibon(1, {}) + fibon(0, {})`.
+
+### Third Recursive Call: `fibon(1, {})`
+1. **Input**: `fibon(1, {})`
+2. **Function Call Stack**: `fibon(4) -> fibon(3) -> fibon(2) -> fibon(1)`
+3. **Condition**: `n < 2` is `true`.
+4. **Return**: `1`
+5. **Function Call Stack**: `fibon(4) -> fibon(3) -> fibon(2)`
+
+### Fourth Recursive Call: `fibon(0, {})`
+1. **Input**: `fibon(0, {})`
+2. **Function Call Stack**: `fibon(4) -> fibon(3) -> fibon(2) -> fibon(0)`
+3. **Condition**: `n < 2` is `true`.
+4. **Return**: `0`
+5. **Function Call Stack**: `fibon(4) -> fibon(3) -> fibon(2)`
+
+### Back to `fibon(2, {})`
+1. **Memory Update**: `memory[2] = 1 + 0 = 1`
+2. **Return**: `1`
+3. **Function Call Stack**: `fibon(4) -> fibon(3)`
+4. **Memory State**: `{2: 1}`
+
+### Fifth Recursive Call: `fibon(1, {2: 1})`
+1. **Input**: `fibon(1, {2: 1})`
+2. **Function Call Stack**: `fibon(4) -> fibon(3) -> fibon(1)`
+3. **Condition**: `n < 2` is `true`.
+4. **Return**: `1`
+5. **Function Call Stack**: `fibon(4) -> fibon(3)`
+
+### Back to `fibon(3, {2: 1})`
+1. **Memory Update**: `memory[3] = 1 + 1 = 2`
+2. **Return**: `2`
+3. **Function Call Stack**: `fibon(4)`
+4. **Memory State**: `{2: 1, 3: 2}`
+
+### Sixth Recursive Call: `fibon(2, {2: 1, 3: 2})`
+1. **Input**: `fibon(2, {2: 1, 3: 2})`
+2. **Function Call Stack**: `fibon(4) -> fibon(2)`
+3. **Condition**: `memory[2]` is `true`.
+4. **Return**: `1`
+5. **Function Call Stack**: `fibon(4)`
+
+### Back to `fibon(4, {2: 1, 3: 2})`
+1. **Memory Update**: `memory[4] = 2 + 1 = 3`
+2. **Return**: `3`
+3. **Function Call Stack**: ``
+4. **Memory State**: `{2: 1, 3: 2, 4: 3}`
+
+### Final Output
+- **Output**: `3`
+- **Console Logs**:
+  ```javascript
+  {2: 1}
+  {2: 1, 3: 2}
+  {2: 1, 3: 2, 4: 3}
+  ```
+
+### Explanation
+- Each call to `fibon` checks if `n` is less than 2. If true, it returns `n`.
+- If `n` is already in `memory`, it returns the cached value.
+- Otherwise, it computes `fibon(n-1) + fibon(n-2)`, caches it in `memory`, and returns the result.
+- The recursive calls build the Fibonacci sequence while memoizing intermediate results to optimize performance.
