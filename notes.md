@@ -450,7 +450,7 @@ console.log(fibon(4));
 
 
 ### Detailed Step-by-Step Explanation
-Sure! Let's break down the code step by step for `fibon(4)`.
+Let's break down the code step by step for `fibon(4)`.
 
 ### Initial Call
 1. **Input**: `fibon(4, {})`
@@ -525,8 +525,48 @@ Sure! Let's break down the code step by step for `fibon(4)`.
   {2: 1, 3: 2, 4: 3}
   ```
 
-### Explanation
-- Each call to `fibon` checks if `n` is less than 2. If true, it returns `n`.
-- If `n` is already in `memory`, it returns the cached value.
-- Otherwise, it computes `fibon(n-1) + fibon(n-2)`, caches it in `memory`, and returns the result.
-- The recursive calls build the Fibonacci sequence while memoizing intermediate results to optimize performance.
+  function print(n) {
+  if (n === 5) {
+    console.log(n);
+    return;
+  }
+  console.log(n);
+  print(n + 1);
+}
+
+print(0)
+
+//this is tail recursion, becuase after recursive call `print(n+1)` there is no code to execute, no return, no after staments, nothing, so when the function(5) finsh excution with `return;` and popped from stack,execution control goes to back funciton(4) `}` and then funciton(4) popped, excution cotrol then goes to funciton(3) `}` then funciton(3) popped, this goes on same way until last function(0) `}`.becuase there is nothing to exucte,unlike fibonacii where each recursive call waiting for the answer so that can add and then return.
+// so, In tail recursion, the recursive call is the last thing executed by the function, meaning there is no further computation after the recursive call returns.the stack unwinds without any additional computation.
+
+function print(n) {
+  if (n === 5) {
+    console.log(n);
+    return;
+  }
+  console.log(n);
+  return print(n + 1);
+}
+
+print(0);
+
+// In both versions of the print function, the recursive call is the last thing executed, and there is no computation after the recursive call returns. The return statement simply returns the value from the recursive call, but it does not involve additional computation.
+
+
+
+### where to place the variables in recursion?
+
+**Variables that track the state of the recursion (like boundaries, indices, accumulators, or cumulative results like memoization `memory`):**
+
+- **Place them in the function parameters.**
+- **Why?** These variables evolve with each recursive call and need to be passed along to each future call to maintain the correct state, persist results, and avoid redundant calculations.
+
+**Variables that are local to each individual call (like midpoints, temporary calculations):**
+
+- **Place them inside the function body.**
+- **Why?** These variables are specific to the current execution of the function and don't need to persist or be passed to subsequent calls.
+
+
+#### return
+
+**always return the recursive call if you want the function to give back a value.**
