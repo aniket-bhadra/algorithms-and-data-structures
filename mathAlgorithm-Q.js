@@ -135,7 +135,6 @@ function search(array1, target, s, e) {
   }
 }
 
-
 let array2 = [2, 3, 5, 6, 8, 9, 25, 27, 65, 88, 99];
 console.log(search(array2, 88, 0, array2.length - 1));
 
@@ -153,6 +152,20 @@ function searchLoop(array1, target, s, e) {
   return -1;
 }
 
-
-
 console.log(searchLoop(array2, 88, 0, array2.length - 1));
+
+function recursiveLinearSearch(arr, target, index = 0) {
+  if (index >= arr.length) {
+    return -1;
+  }
+  if (arr[index] === target) {
+    return index;
+  }
+
+  return recursiveLinearSearch(arr, target, index + 1);
+}
+
+// Example usage
+const arr = [2, 4, 6, 8, 10];
+const target = 8;
+const result22 = recursiveLinearSearch(arr, target);
