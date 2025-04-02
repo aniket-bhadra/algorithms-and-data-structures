@@ -2,16 +2,80 @@
 
 ### Ways
 
-- Absolute Execution Time
-  Con: Results vary based on hardware and software.
-- Number of Instructions Executed
-  Con: Different instructions take different amounts of time, making it hard to measure.
-- Memory Usage in Bytes
-  Con: Results vary based on system architecture. (The amount of memory used can change depending on the type of computer or system.)
-- Using Input Size to Measure Performance
-  Scalability: Shows how performance changes with input size.Shows how algorithms handle more data.
-  Machine Independence: Gives consistent results on any hardware/software.
-  Comparison: Allows fair comparison of different algorithms.
+### 1️⃣ **Absolute Execution Time** (⏳ Measuring Real Time Taken)  
+📌 **What it means**: Run an algorithm and record how long it takes.  
+
+💡 **Example**:  
+- You run **Bubble Sort** on **two different computers**:  
+  - **Old laptop** → Takes **10 seconds**  
+  - **Gaming PC** → Takes **2 seconds**  
+- The execution time **depends on the computer's speed**, so results are **not reliable** for comparing algorithms.  
+
+❌ **Why it’s not good?**  
+- Different CPUs, RAM, and operating systems can give **different results**.  
+- Running the **same algorithm** on different machines gives **different times**, making comparison unfair.  
+
+---
+
+### 2️⃣ **Number of Instructions Executed** (🔢 Counting Steps)  
+📌 **What it means**: Count how many steps (instructions) the algorithm runs.  
+
+💡 **Example**:  
+Imagine you have two sorting algorithms:  
+1. **Algorithm A** runs **100 simple steps**.  
+2. **Algorithm B** runs **50 complex steps** (but each takes longer).  
+Even though **A has more steps**, it could still be **faster** if the steps are simple.  
+
+❌ **Why it’s not good?**  
+- Different instructions take **different amounts of time**.  
+- Counting steps doesn’t always reflect real performance.  
+
+---
+
+### 3️⃣ **Memory Usage in Bytes** (💾 Measuring RAM Used)  
+📌 **What it means**: Measure how much memory an algorithm uses.  
+
+Some fast algorithms use more memory (like Merge Sort).
+
+Some slow algorithms use less memory (like Bubble Sort).
+
+Measuring memory alone won’t tell us if an algorithm is actually fast! 
+
+- **32-bit systems** use **4 bytes** for memory addresses, while **64-bit systems** use **8 bytes**.  
+- The **same algorithm** may use **more memory** on a **64-bit machine** than on a **32-bit machine**.  
+- Some data types (e.g., `long`, pointers) take **more space** in **64-bit systems**, increasing memory usage.  
+- **Example**: A program using **10 million pointers** → **40MB (32-bit) vs. 80MB (64-bit)**.  
+- **Conclusion**: Measuring memory usage **alone** isn’t reliable because it changes based on system architecture! 🚀
+
+let arr1 = [1, 2, 3];
+let arr2 = [arr1, arr1];  // Array of references to arr1
+
+
+Primitive arrays (like arr1 = [1, 2, 3]) use the same amount of memory in both 32-bit and 64-bit systems.
+
+Arrays of references (like arr2 = [arr1, arr1]) use more memory in 64-bit systems because references (memory addresses) are 8 bytes in 64-bit and 4 bytes in 32-bit.
+
+The values inside the arrays stay the same across 32-bit and 64-bit systems, but the references (memory addresses) take up more space on 64-bit systems because pointers are larger.
+
+this way memory usage in bytes also depends on hardware
+
+
+---
+
+### 4️⃣ **Using Input Size (Time & Space Complexity)** (📈 Best Method!)  
+📌 **What it means**: Measure how an algorithm’s performance changes when the **input size increases**.  
+
+💡 **Example**: Sorting numbers  
+| Input Size | **Bubble Sort (O(n²))** | **Merge Sort (O(n log n))** |  
+|------------|----------------|----------------|  
+| **1,000 numbers** | 1 sec | 0.01 sec |  
+| **1,000,000 numbers** | 10,000 sec ❌ | 0.1 sec ✅ |  
+
+---
+
+### 🔥 **Final Conclusion**  
+✔ **Absolute Execution Time, Number of Instructions, and Memory Usage** **are unreliable** because they depend on the machine.  
+✔ **Time & Space Complexity (Big-O Notation) is the best method** because it shows how an algorithm behaves as input size grows, regardless of hardware! 🚀
 
 * Time Complexity: How the amount of time an algorithm takes changes as the size of the input grows.
 * Space Complexity: How the amount of memory an algorithm uses changes as the size of the input grows.
@@ -45,6 +109,13 @@ function earlyExitSearch(array, target) {
     return -1;
 }
 ```
+Returning `-1` as an index when an element is not found is a convention because:  
+
+- **`-1` is not a valid index** in arrays/lists.  
+- It clearly indicates "not found" without ambiguity.  
+- It's easy to check (`if index == -1`).  
+
+This keeps code simple and consistent.
 
 ### Bounds for This Algorithm
 
@@ -152,10 +223,31 @@ O(n³): Uses space proportional to the cube of the input size (e.g., a 3D array)
 
 - Multiple algorithm exist for the same problem & there is no right solution, different algorithms works well under different constrants.
 
+## Big-O
+so
+Suppose there is an algorithm, and we give it a number to perform a certain operation. In the worst case, the highest time the algorithm can take or the highest space it can consume is what we define as **Big-O**.  
+
+For example, in **linear search**, if the element we are searching for is the first element in the array, we find it immediately, taking constant time (**O(1)**). However, in **Big-O analysis**, we consider the worst-case scenario—what if the element is not in the array at all or is at the last index? In that case, the algorithm will take the longest time to execute, which is **O(n)** (where **n** is the array size). Similarly, we analyze the maximum space an algorithm may consume.  
+
+### **Real-Life Analogy**  
+Think of Big-O like checking **how bad traffic can get** on a highway. On a good day, you might reach your destination quickly (**best case**), but what we really care about is the **worst-case**—how long would it take if there’s an accident or a huge traffic jam? Big-O tells us **the maximum time we might have to wait** in the worst conditions.  
+
+Since Big-O tells us the worst-case time/space complexity, it also helps analyze **how many times a statement or block of code may execute in the worst case**. For example, in **linear search**, if the element is missing or at the last position, the comparison (`if` condition) will run **n times**.  
+
+That’s why we **focus on Big-O instead of Theta (Θ) or Omega (Ω)**—because we want to **prepare for the worst possible scenario**. Our goal is to optimize our code so that even if the worst happens, our algorithm performs efficiently.
+
+**Big-O is an upper bound**—it defines the worst-case time and space an algorithm takes.  
+
+Similarly, if there’s an accident or a huge traffic jam, **Big-O tells us the maximum time we might have to wait in that condition**. This is the upper bound, meaning **we won’t need to wait longer than that time**.  
+
+Likewise, an algorithm **won’t take more than the Big-O time or space** in the worst case.
+
+
+
 ### Objects- Big-O
 
 insert/remove an property - time complexity - O(1)
-(no matter how manny properites exist in a object,it takes same amount of time to insert/remove a property)
+(no matter how many properites exist in a object,it takes same amount of time to insert/remove a property)
 
 access an property - time complexity - O(1)
 
@@ -412,6 +504,7 @@ Total iterations: 22 (square root steps).
 
 This comparison shows how different time complexities scale with input size \(n\). \(O(\log n)\) grows the slowest, followed by \(O(\sqrt{n})\), then \(O(n/2)\), and \(O(n)\) grows the fastest. 
 
+----------------------------------------------------------------------------------------------------
 
 ### callstack & function calls
 
