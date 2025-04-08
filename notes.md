@@ -153,6 +153,7 @@ function checkFirstElement(array, target) {
     return array[0] === target;
 }
 ```
+O(1) means constant time in the worst case. Statements don’t have to run exactly once—they can run multiple times, but the number of executions must be fixed and independent of input size. So, it’s not true that statements run only once, but it is true that any repetition is constant every time.
 
 For this function:
 - **Best-case (Ω(1))**: If the array is empty or the first element matches the target, the function completes in constant time.
@@ -227,7 +228,7 @@ O(n³): Uses space proportional to the cube of the input size (e.g., a 3D array)
 so
 Suppose there is an algorithm, and we give it a number to perform a certain operation. In the worst case, the highest time the algorithm can take or the highest space it can consume is what we define as **Big-O**.  
 
-For example, in **linear search**, if the element we are searching for is the first element in the array, we find it immediately, taking constant time (**O(1)**). However, in **Big-O analysis**, we consider the worst-case scenario—what if the element is not in the array at all or is at the last index? In that case, the algorithm will take the longest time to execute, which is **O(n)** (where **n** is the array size). Similarly, we analyze the maximum space an algorithm may consume.  
+For example, in **linear search**, if the element we are searching for is the first element in the array, we find it immediately, taking constant time (**Ω(1)**). However, in **Big-O analysis**, we consider the worst-case scenario—what if the element is not in the array at all or is at the last index? In that case, the algorithm will take the longest time to execute, which is **O(n)** (where **n** is the array size). Similarly, we analyze the maximum space an algorithm may consume.  
 
 ### **Real-Life Analogy**  
 Think of Big-O like checking **how bad traffic can get** on a highway. On a good day, you might reach your destination quickly (**best case**), but what we really care about is the **worst-case**—how long would it take if there’s an accident or a huge traffic jam? Big-O tells us **the maximum time we might have to wait** in the worst conditions.  
@@ -361,40 +362,17 @@ In both cases, whether through multiplying or dividing, we are reducing the rang
 
 
 
-#### Hypothetical Change explation:
+- **Logarithmic time (O(log n))**:  
+  If `n = 16`, the loop runs **4 times** → `log₂(16) = 4`.  
+  If `n = 256`, the loop runs **8 times** → `log₂(256) = 8`.  
+  The number of iterations grows **slowly** as `n` increases.
 
-```javascript
-function powerOfTwo(n) {
-  if (n === 1) return true;
-  for (let i = 2; i <= n; i++) {
-    if (i === n) {
-      return true;
-    }
-  }
-  return false;
-}
-```
+- **Linear time (O(n))**:  
+  If `n = 16`, the loop runs **16 times**.  
+  If `n = 256`, the loop runs **256 times**.  
+  The number of iterations grows **directly with n**.
 
-### Explanation of Hypothetical Code:
-- **Changed Behavior:** 
-  - The loop increments \( i \) by 1 each iteration (`i++`).
-  - This means \( i \) increases linearly (2, 3, 4, 5, ...).
-  - The loop runs from 2 up to \( n \) linearly.
-
-### Time Complexity Analysis:
-- **New Behavior:** 
-  - Since \( i \) increases by 1 each time, the loop will iterate roughly \( n - 2 \) times.
-  - This results in a linear time complexity \( O(n) \).
-
-### Conclusion:
-- **Correct Understanding:**
-
-  - because the range of the loop does not get reduced exponentially; instead, it increases linearly.
-
-so, if i would change the loop to \( i++ \), the range the loop runs through would not get reduced at a logarithmic rate, making the time complexity \( O(n) \).
-!!!
-
-
+---
 
 
 ---
@@ -489,35 +467,157 @@ Total iterations: 22 (square root steps).
   - Number of iterations: \(512\)
   - `O(n) count: 512`
 
-### Explanation:
-- **\(O(\log n)\):**
-  - Increases logarithmically. Smallest number of iterations.
-  
-- **\(O(\sqrt{n})\):**
-  - Increases more quickly than \(\log n\) but less than \(n\).
+---
 
-- **\(O(n/2)\):**
-  - Increases linearly, but with half the number of iterations of \(O(n)\).
+### Big-O Time Complexities from JavaScript Examples
 
-- **\(O(n)\):**
-  - Increases linearly. Largest number of iterations.
+#### **`O(log n)`**
+- The number of steps grows slowly as `n` increases.
+- Typically occurs when:
+  - The loop variable grows exponentially (e.g., `i *= 2`), **or**
+  - The input size is reduced by half each iteration (e.g., binary search).
+- In both cases, operations grow at a **logarithmic rate** compared to `n`.
+
+#### **`O(√n)`**
+- Grows faster than `O(log n)` but slower than `O(n)`, so it’s **not equal to linear time**.
+- **it can't be considered equal to `n` in Big-O**, because it grows **much slower** than `n`.
+
+#### **`O(n/2)`**
+- Loop runs half as many times as `O(n)`, but constants are ignored in Big-O.
+- So, it's still classified as **`O(n)`**.
+
+#### **`O(n)`**
+- Grows directly with the input size.
+
+---
 
 This comparison shows how different time complexities scale with input size \(n\). \(O(\log n)\) grows the slowest, followed by \(O(\sqrt{n})\), then \(O(n/2)\), and \(O(n)\) grows the fastest. 
+
+---
+So basically:
+
+**Space complexity** is about **how the amount of extra space** taken by an algorithm changes **as the input size changes**.
+
+### What does "extra" space mean?
+
+"Extra" means:  
+**Space used by the algorithm *excluding* the input.**
+
+---
+
+### Example 1:
+
+An algorithm takes an array and stores the **first element** in a variable.
+
+- No matter how big the array is, it creates **just one variable**.
+- So the space doesn't grow with input size.
+- This is **O(1)** space → **constant space complexity**.
+
+---
+
+### Example 2:
+
+An algorithm takes an array and creates a **new array** of the same size.
+
+- If the input is size `n`, the new array is also size `n`.
+- So space grows **linearly** with input size.
+- This is **O(n)** space.
+
+---
+
+### The key idea:
+
+Space complexity looks at:
+- How much **extra space** the algorithm uses,
+- And how that space **grows** with input size.
+
+It's **not** about how many variables in total.  
+If an algorithm always creates **10 variables**, no matter the input, space is still **O(1)**.
+
+But if it creates space based on input size, like `n`, `n^2`, etc., then that decides the complexity.
+
+---
+
+✅ Summary:
+
+> **Space complexity = How fast the extra space grows when input size grows. "Extra" = any memory used beyond the input itself.**
+
+---
 
 ----------------------------------------------------------------------------------------------------
 
 ### callstack & function calls
 
-1. **Function Call**: When a function is called, it is added to the call stack.
-2. **Execution**: The function runs its code.
-3. **Nested Function Call**: If the function calls another function, the new function is added to the call stack.
-4. **Function Finish**: When a function finishes (reaches its closing `}`), it is removed from the call stack.
-5. **Return to Caller**: Execution goes back to the next line after the function call in the calling function. Whether it is a return statement or other statements, it starts executing those.
-6. **No More Code**: If there is no more code to execute in the calling function, execution control goes to the closing bracket `}` of the calling function, and it is removed from the call stack.
-
+1.  When a function is called, it is added to the call stack.
+2. The function runs its code.
+3.  If the function calls another function, the new function is added to the call stack.
+4. When a function finishes (reaches its closing `}`), it is removed from the call stack.
+5.  and then Execution goes back to the next line after the function call in the calling function. Whether it is a return statement or other statements, it starts executing those.
+6.  If there is no more code to execute in the calling function, execution control goes to the closing bracket `}` of the calling function, and it is removed from the call stack.
+7. While the function has not finished executing, it remains in the stack. Every function that stays in the stack means its execution is still in progress
 
 
 ### recursion
+function that called itself
+
+### base condition
+it is a condition where our recursion will stop making new calls
+
+### point to remember
+Recursion is when a function calls itself. So here, a function is calling itself, and the function body is the same, but still, each function call gets a separate memory in the stack. Whatever variable each function creates, that variable can only be accessed from that function only. The body is the same, but still, variables created by each call cannot be accessed by all functions. Each function gets separate memory, and each variable created inside that function can only be accessed by that function. But yes, if any function returns a value, then the calling function can access that. Other than that, even if it’s the same function body, no function call can access the variables created by other calls when they are in the stack.
+
+
+```js
+function print(n){ 
+    // base condition
+    if(n === 5){
+        console.log(n);
+        return;
+    }
+
+    // body
+    console.log(n);
+
+    // recursive call
+    print(n + 1);
+}
+
+print(0);
+```
+
+✅ **Base condition**: `if(n === 5)` → stops further recursive calls.  
+✅ **Body**: `console.log(n)` → main logic.  
+✅ **Recursive call**: `print(n + 1)` → calls the function again.
+
+
+## Why Recursion?
+
+- It helps break a big problem into smaller ones, making it easier to solve complex questions.  
+- Recursive solutions can often be converted to iterative ones, and vice versa.  
+- Recursion uses more memory because each function call is stored in the call stack (so space complexity is not constant).  
+- **Iteration** is better for performance (uses less memory, no risk of stack overflow).  
+- But writing an iterative solution can be harder, so we often start with recursion and later optimize it by converting to iteration.
+
+
+When you write recursion in the form of a formula, it's called a recurrence relation.
+
+Example:
+fib(n) = fib(n - 1) + fib(n - 2)
+
+base condition:
+It’s a value you already know the answer for.
+It tells the recursion when to stop.
+
+How to think?
+👉 “What is the smallest/easiest input where I know the answer directly?”
+✏️ If I know it, I stop (base case).
+✏️ If I don’t, I break it down (recursive step).
+
+
+
+For example, in finding the n-th Fibonacci number, the base conditions are:
+fib(0) = 0 and fib(1) = 1
+
 function fib(n) {
   if (n < 2) return n;
   return fib(n - 1) + fib(n - 2);
@@ -526,7 +626,28 @@ function fib(n) {
 const result2 = fib(4);
 // console.log(result2);
 
-#### Memoization
+
+✅ Tail Recursion :
+If the recursive call is the last thing the function does — no more work after it —
+👉 it is tail recursion.
+
+❌ Not Tail Recursion:
+If you do something after the recursive call (like +, *, return it with changes),
+👉 it is not tail recursion.
+
+## how to think
+Break the problem into smaller instances of the same problem
+Write the recurrence: Express the solution in terms of smaller instances.
+Choose the base condition: Pick the smallest input where the answer is known to stop the recursion.
+
+variables--
+parameter
+inside the function body
+return type
+
+
+
+## Memoization
 function fibon(n, memory = {}) {
   if (n < 2) return n;
   if (memory[n]) return memory[n];
@@ -663,3 +784,6 @@ print(0);
 #### return
 
 **always return the recursive call if you want the function to give back a value.**
+
+
+
