@@ -640,12 +640,75 @@ Break the problem into smaller instances of the same problem
 Write the recurrence: Express the solution in terms of smaller instances.
 Choose the base condition: Pick the smallest input where the answer is known to stop the recursion.
 
-variables--
-parameter
-inside the function body
-return type
+where to take which variables?
+1. **Arguments** → Use for values needed in future recursive calls.  
+2. **Inside function body** → Use for temporary, call-specific values.  
+3. **Return** → Use to pass results back up the recursive chain.
+
+it's totally fair to assume that in like 95% of recursive problems, you need to return something — either the result of the recursive call or something based on it.
+
+Why? Because recursion is often used to build up or combine results from subproblems — and you do that via return
+
+For binary search:  
+`s, e` → **Arguments** → We need them in future recursive calls.  
+`m` → **Inside function body** → It’s derived from `s` and `e`, used only in the current call.
 
 
+function binarySearch(array1, target, s, e) {
+  if (s > e) {
+    return -1;
+  }
+  const m = Math.floor((s + e) / 2);
+  if (target === array1[m]) {
+    return m;
+  }
+  if(target<array1[m]){
+    return binarySearch(array1,target,s,m-1)
+  }
+  if(target>array1[m]){
+    return binarySearch(array1,target,m+1,e)
+  }
+}
+const array=[2,5,8,10,15,16]
+const target= 3
+console.log(binarySearch(array,target,0,array.length-1))
+
+
+// `s`, `e` are sent to each function call because based on them, `m` is calculated for each function.  
+// `array` is sent so that based on `m`, we can access the element.  
+// `target` is sent because in each search we are checking if `arr[m] === target`.  
+// `arr[m] === target` → this is the line that actually matching the target  
+// `s`, `e` are just changing the `m` value so that `m` keeps moving closer to the target in each function call, and either finds it or crosses the array and returns `-1`.
+
+
+
+## core concepts
+The target element inside an array is searched linearly from the start index to the entire range of the array. That’s why it’s called linear search—search is happening in a straight line, so O(n).
+
+In binary search, we split the array into 2 in each iteration. That’s why it’s called binary search. Time complexity is O(log n) since in each iteration, the input array size gets halved.
+
+But to implement binary search:
+
+We need random access, meaning we need to jump to any index in constant time. This is possible with arrays, not with linked lists.
+
+The array needs to be sorted.
+
+That’s why binary search is problematic. Because to check if the array is sorted or not, we need to look at every element → that results in a linear search again.
+
+If we skip that check and directly sort the array, then sorting algorithms on average take O(n log n) — which is worse than O(n) for a one-time search.
+
+So if you’re searching your data only once, linear search is the best choice.
+
+But if the data is intended to be searched multiple times, then it’s worth spending time to sort it first, and then use binary search for better performance.
+
+### recursion vs iteration
+
+- Recursion is easier to write but uses more memory and has call stack overhead.  
+- Iteration is more efficient in both time and space.  
+- Use recursion for simplicity and readability when performance isn't critical.  
+- Use iteration for performance-critical or memory-sensitive applications.
+
+ex- In time-critical systems like airbag deployment in cars, recursion is not safe. In such systems, every millisecond matters, so iteration or low-level optimized code is used.
 
 ## Memoization
 function fibon(n, memory = {}) {
@@ -660,7 +723,8 @@ function fibon(n, memory = {}) {
 console.log(fibon(4));
 
 **When the initial function call is made with the `memory` object, all subsequent recursive calls share this same `memory` object. The memory object in RAM keeps its state for all recursive calls.**
-**so, Whenever a function updates the memory object, the next function call uses the latest updated memory object.**
+**so, Whenever a function updates the memory object, the next function call uses the latest updated memory object.**This is because objects are stored in the heap in JS. So whenever a function gets called, it's getting called with the same object reference. That means the function always gets the latest value.
+It’s like every function is updating one object — that object reference is shared with all functions. So when a function is called, it gets the latest version of the object because it's working with the reference, not a copy. So it always has access to the current object.
 
 
 ### Detailed Step-by-Step Explanation
@@ -738,52 +802,3 @@ Let's break down the code step by step for `fibon(4)`.
   {2: 1, 3: 2}
   {2: 1, 3: 2, 4: 3}
   ```
-
-  function print(n) {
-  if (n === 5) {
-    console.log(n);
-    return;
-  }
-  console.log(n);
-  print(n + 1);
-}
-
-print(0)
-
-//this is tail recursion, becuase after recursive call `print(n+1)` there is no code to execute, no return, no after staments, nothing, so when the function(5) finsh excution with `return;` and popped from stack,execution control goes to back funciton(4) `}` and then funciton(4) popped, excution cotrol then goes to funciton(3) `}` then funciton(3) popped, this goes on same way until last function(0) `}`.becuase there is nothing to exucte,unlike fibonacii where each recursive call waiting for the answer so that can add and then return.
-// so, In tail recursion, the recursive call is the last thing executed by the function, meaning there is no further computation after the recursive call returns.the stack unwinds without any additional computation.
-
-function print(n) {
-  if (n === 5) {
-    console.log(n);
-    return;
-  }
-  console.log(n);
-  return print(n + 1);
-}
-
-print(0);
-
-// In both versions of the print function, the recursive call is the last thing executed, and there is no computation after the recursive call returns. The return statement simply returns the value from the recursive call, but it does not involve additional computation.
-
-
-
-### where to place the variables in recursion?
-
-**Variables that track the state of the recursion (like boundaries, indices, accumulators, or cumulative results like memoization `memory`):**
-
-- **Place them in the function parameters.**
-- **Why?** These variables evolve with each recursive call and need to be passed along to each future call to maintain the correct state, persist results, and avoid redundant calculations.
-
-**Variables that are local to each individual call (like midpoints, temporary calculations):**
-
-- **Place them inside the function body.**
-- **Why?** These variables are specific to the current execution of the function and don't need to persist or be passed to subsequent calls.
-
-
-#### return
-
-**always return the recursive call if you want the function to give back a value.**
-
-
-
