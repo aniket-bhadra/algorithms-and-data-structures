@@ -494,54 +494,74 @@ Total iterations: 22 (square root steps).
 This comparison shows how different time complexities scale with input size \(n\). \(O(\log n)\) grows the slowest, followed by \(O(\sqrt{n})\), then \(O(n/2)\), and \(O(n)\) grows the fastest. 
 
 ---
-So basically:
 
-**Space complexity** is about **how the amount of extra space** taken by an algorithm changes **as the input size changes**.
+## 🔹 Space Complexity vs Auxiliary Space
 
-### What does "extra" space mean?
+### ✅ Core Difference:
 
-"Extra" means:  
-**Space used by the algorithm *excluding* the input.**
+- **Auxiliary Space**:  
+  Extra space used by the algorithm **excluding** input.
+
+- **Space Complexity**:  
+  **Total space used** = Input size + Auxiliary Space
 
 ---
 
-### Example 1:
+### ✅ Example:
+
+Reversing an array:
+
+- Input: Array of size `n` → **O(n)** input space  
+- Algorithm: Swaps in-place → **O(1)** auxiliary space  
+- ✅ **Auxiliary Space** = O(1)  
+- ✅ **Space Complexity** = O(n) + O(1) = **O(n)**
+
+> So yes — **space complexity includes input size**, auxiliary space does not.
+
+---
+
+### 🛠 Corrected Examples:
+
+#### 🔹 Example 1:
 
 An algorithm takes an array and stores the **first element** in a variable.
 
-- No matter how big the array is, it creates **just one variable**.
-- So the space doesn't grow with input size.
-- This is **O(1)** space → **constant space complexity**.
+- Input array: O(n)  
+- One extra variable: O(1) auxiliary space  
+- ✅ **Auxiliary Space** = O(1)  
+- ✅ **Space Complexity** = O(n)
+
 
 ---
 
-### Example 2:
+#### 🔹 Example 2:
 
-An algorithm takes an array and creates a **new array** of the same size.
+An algorithm creates a **new array** of same size as input.
 
-- If the input is size `n`, the new array is also size `n`.
-- So space grows **linearly** with input size.
-- This is **O(n)** space.
+- Input array: O(n)  
+- New array: O(n) auxiliary space  
+- ✅ **Auxiliary Space** = O(n)  
+- ✅ **Space Complexity** = O(n) + O(n) = O(n)
 
----
+✅ **Final Summary:**
 
-### The key idea:
-
-Space complexity looks at:
-- How much **extra space** the algorithm uses,
-- And how that space **grows** with input size.
-
-It's **not** about how many variables in total.  
-If an algorithm always creates **10 variables**, no matter the input, space is still **O(1)**.
-
-But if it creates space based on input size, like `n`, `n^2`, etc., then that decides the complexity.
+> 🔹 **Auxiliary Space** = Extra memory excluding input  
+> 🔹 **Space Complexity** = Total memory = Input + Auxiliary  
+> 🔹 If memory usage grows with input size (n, n², etc.), that defines the complexity.
 
 ---
 
-✅ Summary:
+For the first scenario:
+- If an algorithm creates 4 arrays each of size n, the auxiliary space is indeed O(n) + O(n) + O(n) + O(n) = O(4n)
+- Input space is O(n)
+- Total space complexity is O(4n) + O(n) = O(5n), which simplifies to O(n)
 
-> **Space complexity = How fast the extra space grows when input size grows. "Extra" = any memory used beyond the input itself.**
+For the second scenario:
+- If the algorithm creates an array for each element of the input array, and each of those arrays has size n, then auxiliary space is O(n²)
+- Input space is O(n)
+- Total space complexity is O(n²) + O(n) = O(n²)
 
+ space complexity is the sum of auxiliary space (additional space used by the algorithm) and input space. When determining the final complexity, we identify the dominant term and ignore constants, focusing on how space requirements grow with input size.
 ---
 
 ----------------------------------------------------------------------------------------------------
