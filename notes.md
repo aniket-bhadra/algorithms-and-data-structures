@@ -822,3 +822,30 @@ Let's break down the code step by step for `fibon(4)`.
   {2: 1, 3: 2}
   {2: 1, 3: 2, 4: 3}
   ```
+
+### Sorting
+#### Bubble sort
+3️⃣ Why it is called Bubble Sort?
+Because:
+The heavier (larger) elements sink to the bottom (end of the array)
+The lighter (smaller) elements float to the top (beginning of the array)similar to how air bubbles rise through water.
+
+Outer loop → for passes (total n-1 passes).
+Inner loop → for comparing neighbors and swapping if left > right.
+
+outer loop
+why we need n-1 passes?
+Because after pushing all bigger elements to the right side, the smallest element left at the start is already in the correct position. So after n-1 passes, the array becomes sorted —> that's why we need n-1 passes.
+this n-1 is maximum, array can be sorted before n-1
+
+inner loop
+"n-1-i" avoids comparing with already sorted elements at the end.
+When i = 0:
+Compare till n-1-0 → because last element (biggest) is in place, no need to touch.
+
+When i = 1:
+Compare till n-1-1 → last two elements sorted already, no need to touch.
+
+When i = 2:
+Compare till n-1-2 → last three sorted, no need to touch.
+
