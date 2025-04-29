@@ -822,6 +822,8 @@ Let's break down the code step by step for `fibon(4)`.
   {2: 1, 3: 2}
   {2: 1, 3: 2, 4: 3}
   ```
+### Searching
+Binary search is called "binary" because in each iteration, the search space is divided into two equal parts (binary means "two").
 
 ### Sorting
 #### Bubble sort
@@ -833,12 +835,14 @@ The lighter (smaller) elements float to the top (beginning of the array)similar 
 Outer loop → for passes (total n-1 passes).
 Inner loop → for comparing neighbors and swapping if left > right.
 
-outer loop
+n= array.length
+
+outer loop --> < n-1
 why we need n-1 passes?
-Because after pushing all bigger elements to the right side, the smallest element left at the start is already in the correct position. So after n-1 passes, the array becomes sorted —> that's why we need n-1 passes.
+Because after pushing all bigger elements to the right side, at n-1 passes the smallest element left at the start is already in the correct position. So after n-1 passes, the array becomes sorted —> that's why we need n-1 passes.
 this n-1 is maximum, array can be sorted before n-1
 
-inner loop
+inner loop --> < n-1-i
 "n-1-i" avoids comparing with already sorted elements at the end.
 When i = 0:
 Compare till n-1-0 → because last element (biggest) is in place, no need to touch.
