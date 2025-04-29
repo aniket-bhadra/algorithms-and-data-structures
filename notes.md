@@ -646,14 +646,22 @@ function fib(n) {
 const result2 = fib(4);
 // console.log(result2);
 
+Direct recursion: A function calls itself directly.
 
-✅ Tail Recursion :
-If the recursive call is the last thing the function does — no more work after it —
-👉 it is tail recursion.
+Indirect recursion: A function calls another function, which eventually calls the original function.
 
-❌ Not Tail Recursion:
-If you do something after the recursive call (like +, *, return it with changes),
-👉 it is not tail recursion.
+### head & tail recursion
+
+**Tail Recursion:** 
+ `return recursive_call()`
+- The recursive call is the final action
+- Nothing happens after the recursive call
+
+**Head Recursion:**
+- Something happens after the recursive call
+- You're using the result of the recursive call (like multiplying it)
+- Example: factorial with `return n * factorial(n-1)` is head recursion because multiplication happens after the recursive call returns
+
 
 ## how to think
 Break the problem into smaller instances of the same problem
@@ -852,4 +860,27 @@ Compare till n-1-1 → last two elements sorted already, no need to touch.
 
 When i = 2:
 Compare till n-1-2 → last three sorted, no need to touch.
+
+### stack
+
+#### **1. What is a Stack?**  
+- **LIFO (Last In, First Out)** structure.  
+- Operations happen **only at the top**.  
+
+#### **2. Core Operations**  
+- **`push(x)`** → Insert `x` at the top.  
+- **`pop()`** → Remove and return the top element.  
+- **`peek()`** → View top element (no removal).  
+- **`isEmpty()`** → `True` if stack is empty.  
+- **`isFull()`** → `True` if stack reaches max capacity (if bounded).  
+
+#### **3. Key Use Cases**  
+- **Function calls** (call stack).  
+- **Undo/Redo** operations.  
+
+#### **4. Critical Rules**  
+✔ **No random access** (only top is accessible).  
+✔ **O(1) time** for `push`, `pop`, `peek` (if properly implemented).  
+✔ **Overflow** (full stack) & **Underflow** (empty stack) must be handled.  
+
 
