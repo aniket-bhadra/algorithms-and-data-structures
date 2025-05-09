@@ -884,3 +884,5 @@ Compare till n-1-2 → last three sorted, no need to touch.
 ✔ **Overflow** (full stack) & **Underflow** (empty stack) must be handled.  
 
 
+Brute force = Trying every possibility to find the solution
+Linear Search is a brute force approach because it checks every element in the list one by one until it finds the target or finishes checking all elements.
