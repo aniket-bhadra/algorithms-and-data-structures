@@ -243,7 +243,18 @@ Similarly, if there’s an accident or a huge traffic jam, **Big-O tells us the 
 
 Likewise, an algorithm **won’t take more than the Big-O time or space** in the worst case.
 
+so how an algorithm taking space & time changes when input size changes that relationship of changing the space and time with input is time complexity and space complexity
 
+so,
+Time/space complexity = rate of growth of time/space with input size n.
+
+ex- for linear search the relationship with input n and the time taking algorithm is linear, but in this linear relationship the bounds are: at least time (omega), exact growth rate (theta), at most time (big o)
+
+Ω (Omega): Lower bound growth (algorithm takes at least this much time/space) 
+Θ (Theta): Tight bound growth (algorithm grows at exactly this rate) 
+O (Big O): Upper bound growth (algorithm takes at most this much time/space)
+
+All describe how time/space grow with input size n.
 
 ### Objects- Big-O
 
