@@ -422,3 +422,39 @@
 //   console.log(result);
 // }
 // pow(2,16)
+
+// Top K Frequent Elements
+function topKFreq(array, k) {
+  const map = {};
+  for (let i = 0; i <= array.length - 1; i++) {
+    if (map[array[i]] !== undefined) {
+      map[array[i]] = map[array[i]] + 1;
+    } else {
+      map[array[i]] = 1;
+    }
+  }
+  console.log(map);
+  const buckets = Array(array.length + 1)
+    .fill(null)
+    .map(() => []);
+  console.log(buckets);
+
+  for (key in map) {
+    buckets[map[key]].push(parseInt(key));
+  }
+  console.log(buckets);
+  const result = [];
+  for (let i = buckets.length - 1; i >= 0 && result.length < k; i--) {
+    console.log(buckets[i]);
+
+    if (buckets[i].length > 0) {
+      for (elem of buckets[i]) {
+        if (result.length < k) {
+          result.push(elem);
+        }
+      }
+    }
+  }
+  return result;
+}
+console.log(topKFreq([1, 1, 1, 2, 2, 3, 4, 4, 4, 4], 2));
