@@ -905,3 +905,17 @@ Compare till n-1-2 → last three sorted, no need to touch.
 ✔ **No random access** (only top is accessible).   no random read or write
 ✔ **O(1) time** for `push`, `pop`, `peek` (if properly implemented).  
 ✔ **Overflow** (full stack) & **Underflow** (empty stack) must be handled.  
+
+### Queue
+fifo ds
+addition at the end and remove the element from the front
+so in queue there are 2 ends, start - from where we remove, end - from where we add
+
+enqueue: add at the end
+dequeue: remove from the front
+front: view the 1st element
+rear: view the last/top element
+isEmpty: checks if queue is empty or not
+
+no random access, no random read write, only add at the end & remove from the start
+queue full or empty must be handled

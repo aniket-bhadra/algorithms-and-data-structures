@@ -115,3 +115,46 @@
 //   return strArray.join("");
 // }
 // console.log(reverseStr("hello"));
+
+//queue
+const queue = [];
+let currentSize = queue.length;
+const maxSize = 5;
+
+function enqueue(x) {
+  if (currentSize >= maxSize) {
+    console.log("queue is full");
+  } else {
+    queue[currentSize] = x;
+    currentSize++;
+  }
+}
+
+function dequeue() {
+  if (currentSize > 0) {
+    for (let i = 0; i <= queue.length - 1; i++) {
+      queue[i] = queue[i + 1];
+    }
+    queue.length = queue.length - 1;
+    currentSize--;
+  } else {
+    console.log("queue is empty");
+  }
+}
+enqueue(5);
+enqueue(6);
+enqueue(7);
+enqueue(8);
+enqueue(9);
+enqueue(10);
+enqueue(11);
+console.log(queue);
+
+dequeue();
+dequeue();
+dequeue();
+dequeue();
+dequeue();
+dequeue();
+dequeue();
+console.log(queue);
