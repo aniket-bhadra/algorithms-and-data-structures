@@ -841,6 +841,18 @@ Let's break down the code step by step for `fibon(4)`.
   {2: 1, 3: 2}
   {2: 1, 3: 2, 4: 3}
   ```
+### algorithm
+
+Brute force = Trying every possibility to find the solution
+Linear Search is a brute force approach because it checks every element in the list one by one until it finds the target or finishes checking all elements.
+
+Divide and Conquer Approach
+- Divide the problem into smaller subproblems.
+- Conquer each subproblem recursively.
+
+ex- 
+ Binary Search: Divide the search space, discard one half, continue searching in the remaining half
+
 ### Searching
 Binary search is called "binary" because in each iteration, the search space is divided into two equal parts (binary means "two").
 
@@ -890,10 +902,6 @@ Compare till n-1-2 → last three sorted, no need to touch.
 - **Undo/Redo** operations.  
 
 #### **4. Critical Rules**  
-✔ **No random access** (only top is accessible).  
+✔ **No random access** (only top is accessible).   no random read or write
 ✔ **O(1) time** for `push`, `pop`, `peek` (if properly implemented).  
 ✔ **Overflow** (full stack) & **Underflow** (empty stack) must be handled.  
-
-
-Brute force = Trying every possibility to find the solution
-Linear Search is a brute force approach because it checks every element in the list one by one until it finds the target or finishes checking all elements.
