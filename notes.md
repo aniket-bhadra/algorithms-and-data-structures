@@ -942,5 +942,52 @@ This is why circular queues are preferred in most practical applications - they 
 - So here we need to use 2 pointers apart from currentSize since both the pointers are constantly moving
 
  in circular queues, both front and rear can be anywhere in the array and move independently, so we must maintain both pointers to know where the queue actually starts and ends within the  array.
- When you enqueue, rear moves forward (rear = (rear + 1) % size).
- When you dequeue, front moves forward (front = (front + 1) % size).
+ When you enqueue, rear moves forward (rear = (rear + 1) % size) and count also increases.
+ When you dequeue, front moves forward (front = (front + 1) % size) but count decreases.
+
+#### optimized circular queue-
+
+class CircularQueue {
+  constructor(size) {
+    this.maxSize = size;
+    this.items = new Array(size);
+    this.count = 0;
+    this.front = 0;
+    this.rear = 0;
+  }
+  enqueue(value) {
+    if (this.count === this.maxSize) {
+      console.log("Queue is full");
+      return;
+    }
+    this.items[this.rear] = value;
+    this.rear = (this.rear + 1) % this.maxSize;
+    this.count++;
+  }
+  dequeue() {
+    if (this.count === 0) {
+      console.log("Queue is empty");
+      return;
+    }
+    const removed = this.items[this.front];
+    this.items[this.front] = undefined;
+    this.front = (this.front + 1) % this.maxSize;
+    this.count--;
+    return removed;
+  }
+}
+
+const a = new CircularQueue(5);
+a.enqueue(10);
+a.enqueue(20);
+a.enqueue(30);
+a.enqueue(40);
+
+console.log(a.dequeue());
+console.log(a.dequeue());
+console.log(a.dequeue());
+console.log(a.dequeue());
+console.log(a.dequeue());
+
+a.enqueue(40);
+console.log(a);

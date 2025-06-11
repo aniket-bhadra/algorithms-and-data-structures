@@ -256,6 +256,74 @@
 //   }
 // }
 
+// class CircularQueue {
+//   constructor(size) {
+//     this.maxSize = size;
+//     this.items = new Array(size);
+//     this.count = 0;
+//     this.front = 0;
+//     this.rear = 0;
+//   }
+//   enqueue(value) {
+//     if (this.count === this.maxSize) {
+//       console.log("Queue is full");
+//       return;
+//     }
+//     this.items[this.rear] = value;
+//     this.rear = (this.rear + 1) % this.maxSize;
+//     this.count++;
+//   }
+//   dequeue() {
+//     if (this.count === 0) {
+//       console.log("Queue is empty");
+//       return;
+//     }
+//     const removed = this.items[this.front];
+//     this.items[this.front] = undefined;
+//     this.front = (this.front + 1) % this.maxSize;
+//     this.count--;
+//     return removed;
+//   }
+// }
+
+// const a = new CircularQueue(5);
+// a.enqueue(10);
+// a.enqueue(20);
+// a.enqueue(30);
+// a.enqueue(40);
+
+// console.log(a.dequeue());
+// console.log(a.dequeue());
+// console.log(a.dequeue());
+// console.log(a.dequeue());
+// console.log(a.dequeue());
+
+// a.enqueue(40);
+// console.log(a);
+
+//practice - I
+
+// function pow(x, n) {
+//   let result = 1;
+//   while (n > 0) {
+//     if (n % 2 !== 0) result = result * x;
+//     x = x * x;
+//     n = Math.floor(n / 2);
+//   }
+// }
+
+// function pow(x, n) {
+//   let result = 1;
+//   while (n > 0) {
+//     if (n % 2 !== 0) result = result * x;
+//     x = x * x;
+//     n = Math.floor(n / 2);
+//   }
+//   console.log(result);
+// }
+// pow(2,18)
+
+//practice-I
 class CircularQueue {
   constructor(size) {
     this.maxSize = size;
@@ -285,7 +353,6 @@ class CircularQueue {
     return removed;
   }
 }
-
 const a = new CircularQueue(5);
 a.enqueue(10);
 a.enqueue(20);
