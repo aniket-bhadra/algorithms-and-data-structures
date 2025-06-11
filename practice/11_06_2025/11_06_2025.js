@@ -117,44 +117,157 @@
 // console.log(reverseStr("hello"));
 
 //queue
-const queue = [];
-let currentSize = queue.length;
-const maxSize = 5;
+// const queue = [];
+// let currentSize = queue.length;
+// const maxSize = 5;
 
-function enqueue(x) {
-  if (currentSize >= maxSize) {
-    console.log("queue is full");
-  } else {
-    queue[currentSize] = x;
-    currentSize++;
+// function enqueue(x) {
+//   if (currentSize >= maxSize) {
+//     console.log("queue is full");
+//   } else {
+//     queue[currentSize] = x;
+//     currentSize++;
+//   }
+// }
+
+// function dequeue() {
+//   if (currentSize > 0) {
+//     for (let i = 0; i <= queue.length - 1; i++) {
+//       queue[i] = queue[i + 1];
+//     }
+//     queue.length = queue.length - 1;
+//     currentSize--;
+//   } else {
+//     console.log("queue is empty");
+//   }
+// }
+// enqueue(5);
+// enqueue(6);
+// enqueue(7);
+// enqueue(8);
+// enqueue(9);
+// enqueue(10);
+// enqueue(11);
+// console.log(queue);
+
+// dequeue();
+// dequeue();
+// dequeue();
+// dequeue();
+// dequeue();
+// dequeue();
+// dequeue();
+// console.log(queue);
+
+//circular queue
+// class Queue {
+//   constructor(size) {
+//     this.max = size;
+//     this.items = [];
+//     this.currentSize = 0;
+//     this.rear = -1;
+//     this.front = -1;
+//   }
+//   enqueue(value) {
+//     if (this.currentSize !== this.max) {
+//       if (this.rear === this.max - 1) {
+//         this.rear = 0;
+//       } else {
+//         this.rear++;
+//       }
+//       this.items[this.rear] = value;
+//       this.currentSize++;
+//       if (this.front === -1) {
+//         this.front = this.rear;
+//       }
+//     }else{
+//       console.log("queue is full")
+//     }
+//   }
+//   dequeue() {
+//     if (this.currentSize !== 0) {
+//       const removedE = this.items[this.currentSize - 1];
+//       this.items[this.front] = null;
+//       if (this.front === this.max - 1) {
+//         this.front = 0;
+//       } else {
+//         this.front++;
+//       }
+//       this.currentSize--;
+//       return removedE;
+//     } else {
+//       this.front = -1;
+//       this.rear = -1;
+//       console.log("Queue is empty");
+//     }
+//   }
+// }
+// let a = new Queue(5);
+// console.log(a)
+// a.enqueue(10)
+// a.enqueue(20)
+// a.dequeue()
+// a.enqueue(30)
+// a.enqueue(40)
+// a.enqueue(55)
+// // a.enqueue(999)
+
+// console.log(a)
+
+//circular queue
+class CircularQueue {
+  constructor(size) {
+    this.maxSize = size;
+    this.currentSize = 0;
+    this.items = new Array(size);
+    this.front = -1;
+    this.rear = -1;
   }
-}
-
-function dequeue() {
-  if (currentSize > 0) {
-    for (let i = 0; i <= queue.length - 1; i++) {
-      queue[i] = queue[i + 1];
+  enqueue(value) {
+    if (this.currentSize === this.maxSize) {
+      console.log("Queue full");
+      return;
     }
-    queue.length = queue.length - 1;
-    currentSize--;
-  } else {
-    console.log("queue is empty");
+    if (this.rear === this.maxSize - 1) {
+      this.rear = 0;
+    } else {
+      this.rear++;
+    }
+    this.items[this.rear] = value;
+    this.currentSize++;
+    if (this.front === -1) {
+      this.front++;
+    }
+  }
+  dequeue() {
+    if (this.currentSize === 0) {
+      console.log("Queue is empty");
+      return;
+    }
+    const removed = this.items[this.front];
+    this.items[this.front] = null;
+    if (this.front === this.maxSize - 1) {
+      this.front = 0;
+    } else {
+      this.front++;
+    }
+    this.currentSize--;
+    return removed;
   }
 }
-enqueue(5);
-enqueue(6);
-enqueue(7);
-enqueue(8);
-enqueue(9);
-enqueue(10);
-enqueue(11);
-console.log(queue);
 
-dequeue();
-dequeue();
-dequeue();
-dequeue();
-dequeue();
-dequeue();
-dequeue();
-console.log(queue);
+const a = new CircularQueue(5);
+a.enqueue(10);
+a.enqueue(20);
+a.enqueue(30);
+a.enqueue(40);
+// a.enqueue(60);
+// a.enqueue(60);
+console.log(a.dequeue());
+console.log(a.dequeue());
+console.log(a.dequeue());
+console.log(a.dequeue());
+console.log(a.dequeue());
+// console.log(a.dequeue());
+// a.enqueue(50);
+console.log(a);

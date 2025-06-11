@@ -919,3 +919,28 @@ isEmpty: checks if queue is empty or not
 
 no random access, no random read write, only add at the end & remove from the start
 queue full or empty must be handled
+
+### Linear Queue vs Circular Queue
+
+* **Linear Queue**: `dequeue()` → **shifts array** (O(n)).
+* **Circular Queue**: `dequeue()` → **no shift**, just move `front` (O(1)), deleted element stays in memory.
+
+### Other than that:
+
+* ✅ `enqueue`, `front`, `rear` operations are **logically same**, but implemented **more efficiently** in circular queue using modulo.
+
+This is why circular queues are preferred in most practical applications - they maintain O(1) time complexity for all basic operations
+
+**In linear queue:**
+- front = 0 always 
+- rear = last element 
+- So here front always points to 0th position of array, so we can use only 1 pointer or even use no pointer and use currentSize as rear pointer, since here front and rear do not move - always points to 1st element of array and last element of array so with only currentSize we can implement linear queue
+
+**In circular queue:**
+- front = tracks first element of the queue (not necessarily 0th position of array)
+- rear = often points to next empty index (where next element will be enqueued)
+- So here we need to use 2 pointers apart from currentSize since both the pointers are constantly moving
+
+ in circular queues, both front and rear can be anywhere in the array and move independently, so we must maintain both pointers to know where the queue actually starts and ends within the  array.
+ When you enqueue, rear moves forward (rear = (rear + 1) % size).
+ When you dequeue, front moves forward (front = (front + 1) % size).
