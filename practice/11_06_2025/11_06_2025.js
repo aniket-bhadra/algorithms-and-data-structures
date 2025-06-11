@@ -215,43 +215,73 @@
 // console.log(a)
 
 //circular queue
+// class CircularQueue {
+//   constructor(size) {
+//     this.maxSize = size;
+//     this.currentSize = 0;
+//     this.items = new Array(size);
+//     this.front = -1;
+//     this.rear = -1;
+//   }
+//   enqueue(value) {
+//     if (this.currentSize === this.maxSize) {
+//       console.log("Queue full");
+//       return;
+//     }
+//     if (this.rear === this.maxSize - 1) {
+//       this.rear = 0;
+//     } else {
+//       this.rear++;
+//     }
+//     this.items[this.rear] = value;
+//     this.currentSize++;
+//     if (this.front === -1) {
+//       this.front++;
+//     }
+//   }
+//   dequeue() {
+//     if (this.currentSize === 0) {
+//       console.log("Queue is empty");
+//       return;
+//     }
+//     const removed = this.items[this.front];
+//     this.items[this.front] = undefined;
+//     if (this.front === this.maxSize - 1) {
+//       this.front = 0;
+//     } else {
+//       this.front++;
+//     }
+//     this.currentSize--;
+//     return removed;
+//   }
+// }
+
 class CircularQueue {
   constructor(size) {
     this.maxSize = size;
-    this.currentSize = 0;
     this.items = new Array(size);
-    this.front = -1;
-    this.rear = -1;
+    this.count = 0;
+    this.front = 0;
+    this.rear = 0;
   }
   enqueue(value) {
-    if (this.currentSize === this.maxSize) {
-      console.log("Queue full");
+    if (this.count === this.maxSize) {
+      console.log("Queue is full");
       return;
     }
-    if (this.rear === this.maxSize - 1) {
-      this.rear = 0;
-    } else {
-      this.rear++;
-    }
     this.items[this.rear] = value;
-    this.currentSize++;
-    if (this.front === -1) {
-      this.front++;
-    }
+    this.rear = (this.rear + 1) % this.maxSize;
+    this.count++;
   }
   dequeue() {
-    if (this.currentSize === 0) {
+    if (this.count === 0) {
       console.log("Queue is empty");
       return;
     }
     const removed = this.items[this.front];
-    this.items[this.front] = null;
-    if (this.front === this.maxSize - 1) {
-      this.front = 0;
-    } else {
-      this.front++;
-    }
-    this.currentSize--;
+    this.items[this.front] = undefined;
+    this.front = (this.front + 1) % this.maxSize;
+    this.count--;
     return removed;
   }
 }
@@ -261,13 +291,12 @@ a.enqueue(10);
 a.enqueue(20);
 a.enqueue(30);
 a.enqueue(40);
-// a.enqueue(60);
-// a.enqueue(60);
+
 console.log(a.dequeue());
 console.log(a.dequeue());
 console.log(a.dequeue());
 console.log(a.dequeue());
 console.log(a.dequeue());
-// console.log(a.dequeue());
-// a.enqueue(50);
+
+a.enqueue(40);
 console.log(a);
