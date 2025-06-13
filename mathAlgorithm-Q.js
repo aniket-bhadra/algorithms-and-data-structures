@@ -169,3 +169,54 @@ function recursiveLinearSearch(arr, target, index = 0) {
 const arr = [2, 4, 6, 8, 10];
 const target = 8;
 const result22 = recursiveLinearSearch(arr, target);
+
+
+// function isPrime(n, i = 2) {
+//   if (n <= 3) return n > 1;
+//   if (n % i === 0) return false;
+//   if (i * i > n) return true;
+//   return isPrime(n, i + 1);
+// }
+
+// console.log(isPrime(5))
+
+// function fibon(n, memory = {}) {
+//   if (n === 1 || n === 0) return n;
+//   if (memory[n]) return memory[n];
+//   memory[n] = fibon(n - 1,memory) + fibon(n - 2,memory);
+//   return memory[n];
+// }
+// console.log(fibon(8))
+
+// function combinationFinder(array1, s = 0, combination = []) {
+//   if (s > array.length - 1) return combination;
+
+//   combinationFinder(array1, s + 1,combination);
+// }
+
+const array = [22, 33, 44, 5555, 66, 7777, 88888, 99];
+const target = 77;
+const target3 = 569;
+
+// function findingBiggestNumber(array1) {
+//   let biggestNumber = array1[0];
+//   for (let i = 1; i <= array1.length - 1; i++) {
+//     if (biggestNumber < array1[i]) {
+//       biggestNumber = array1[i];
+//     } else {
+//       biggestNumber = biggestNumber;
+//     }
+//   }
+//   return biggestNumber;
+// }
+// console.log(findingBiggestNumber(array));
+
+function findingBiggestNumber(array1, i = 0, biggestNumber = 0) {
+  if (i > array1.length - 1) return biggestNumber;
+  if (biggestNumber > array1[i]) {
+    return findingBiggestNumber(array1, i + 1, biggestNumber);
+  } else {
+    return findingBiggestNumber(array1, i + 1, array1[i]);
+  }
+}
+console.log(findingBiggestNumber(array))
