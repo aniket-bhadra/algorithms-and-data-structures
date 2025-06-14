@@ -588,6 +588,19 @@ For the second scenario:
 7. While the function has not finished executing, it remains in the stack. Every function that stays in the stack means its execution is still in progress
 
 
+**Space complexity** is about how many **memory units** the algorithm uses, and **how that usage grows** as input `n` grows — linear? logarithmic? constant? ➡️  it's **not** about the size of individual values, but **how much total memory** is needed.
+
+**Time complexity** is about how the **number of operations** (not just "time taken") grows as input grows.
+
+Now, once you know the growth relation (say, linear):
+Ω (Omega) → the lower bound — algorithm will take at least this much in that linear relation.
+O (Big-O) → the upper bound — algorithm will take at most this much in that linear relation
+Θ (Theta) → the tight bound — algorithm takes exactly this much in that linear relation
+
+Complexity gives you the growth category (linear, quadratic, etc.), but Big-O, Omega, and Theta tell you the actual performance range within that category — and this range is completely different for each algorithm's behavior!
+Same linear relationship doesn't mean same bounds: linear search can be Ω(1) to O(n), while printing all elements is always Ω(n) to O(n), — the category is shared, but the performance story is unique!
+
+
 ### recursion
 function that called itself
 
