@@ -231,7 +231,7 @@ Suppose there is an algorithm, and we give it a number to perform a certain oper
 For example, in **linear search**, if the element we are searching for is the first element in the array, we find it immediately, taking constant time (**Ω(1)**). However, in **Big-O analysis**, we consider the worst-case scenario—what if the element is not in the array at all or is at the last index? In that case, the algorithm will take the longest time to execute, which is **O(n)** (where **n** is the array size). Similarly, we analyze the maximum space an algorithm may consume.  
 
 ### **Real-Life Analogy**  
-Think of Big-O like checking **how bad traffic can get** on a highway. On a good day, you might reach your destination quickly (**best case**), but what we really care about is the **worst-case**—how long would it take if there’s an accident or a huge traffic jam? Big-O tells us **the maximum time we might have to wait** in the worst conditions.  
+Think of Big-O like checking **how bad traffic can get** on a highway. On a good day, you might reach your destination quickly (**best case**), but what we really care about is the **worst-case**—how long would it take if there’s an accident or a huge traffic jam? Big-O tell us **the maximum time we might have to wait** in the worst conditions.  
 
 Since Big-O tells us the worst-case time/space complexity, it also helps analyze **how many times a statement or block of code may execute in the worst case**. For example, in **linear search**, if the element is missing or at the last position, the comparison (`if` condition) will run **n times**.  
 
@@ -239,22 +239,21 @@ That’s why we **focus on Big-O instead of Theta (Θ) or Omega (Ω)**—because
 
 **Big-O is an upper bound**—it defines the worst-case time and space an algorithm takes.  
 
-Similarly, if there’s an accident or a huge traffic jam, **Big-O tells us the maximum time we might have to wait in that condition**. This is the upper bound, meaning **we won’t need to wait longer than that time**.  
+Similarly, if there’s an accident or a huge traffic jam, **Big-O tell us the maximum time we might have to wait in that condition**. This is the upper bound, meaning **we won’t need to wait longer than that time**.  
 
 Likewise, an algorithm **won’t take more than the Big-O time or space** in the worst case.
 
-so how an algorithm taking space & time changes when input size changes that relationship of changing the space and time with input is time complexity and space complexity
+**Space complexity** is about how many **memory units** the algorithm uses, and **how that usage grows** as input `n` grows — linear? logarithmic? constant? ➡️  it's **not** about the size of individual values, but **how much total memory** is needed.
 
-so,
-Time/space complexity = rate of growth of time/space with input size n.
+**Time complexity** is about how the **number of operations** (not just "time taken") grows as input grows.
 
-ex- for linear search the relationship with input n and the time taking algorithm is linear, but in this linear relationship the bounds are: at least time (omega), exact growth rate (theta), at most time (big o)
+Now, once you know the growth relation (say, linear):
+Ω (Omega) → the lower bound — algorithm will take at least this much in that linear relation.
+O (Big-O) → the upper bound — algorithm will take at most this much in that linear relation
+Θ (Theta) → the tight bound — algorithm takes exactly this much in that linear relation
 
-Ω (Omega): Lower bound growth (algorithm takes at least this much time/space) 
-Θ (Theta): Tight bound growth (algorithm grows at exactly this rate) 
-O (Big O): Upper bound growth (algorithm takes at most this much time/space)
-
-All describe how time/space grow with input size n.
+Complexity gives you the growth category (linear, quadratic, etc.), but Big-O, Omega, and Theta tell you the actual performance range within that category — and this range is completely different for each algorithm's behavior!
+Same linear relationship doesn't mean same bounds: linear search can be Ω(1) to O(n), while printing all elements is always Ω(n) to O(n), — the category is shared, but the performance story is unique!
 
 ### Objects- Big-O
 
@@ -587,22 +586,8 @@ For the second scenario:
 6.  If there is no more code to execute in the calling function, execution control goes to the closing bracket `}` of the calling function, and it is removed from the call stack.
 7. While the function has not finished executing, it remains in the stack. Every function that stays in the stack means its execution is still in progress
 
-
-**Space complexity** is about how many **memory units** the algorithm uses, and **how that usage grows** as input `n` grows — linear? logarithmic? constant? ➡️  it's **not** about the size of individual values, but **how much total memory** is needed.
-
-**Time complexity** is about how the **number of operations** (not just "time taken") grows as input grows.
-
-Now, once you know the growth relation (say, linear):
-Ω (Omega) → the lower bound — algorithm will take at least this much in that linear relation.
-O (Big-O) → the upper bound — algorithm will take at most this much in that linear relation
-Θ (Theta) → the tight bound — algorithm takes exactly this much in that linear relation
-
-Complexity gives you the growth category (linear, quadratic, etc.), but Big-O, Omega, and Theta tell you the actual performance range within that category — and this range is completely different for each algorithm's behavior!
-Same linear relationship doesn't mean same bounds: linear search can be Ω(1) to O(n), while printing all elements is always Ω(n) to O(n), — the category is shared, but the performance story is unique!
-
-
 ### recursion
-function that called itself
+a function that calls itself to solve smaller instances of the same problem.
 
 ### base condition
 it is a condition where our recursion will stop making new calls
@@ -959,6 +944,8 @@ This is why circular queues are preferred in most practical applications - they 
  When you dequeue, front moves forward (front = (front + 1) % size) but count decreases.
 
 #### optimized circular queue-
+When we add the last element, rear should be 0, because rear points to next empty index so it should go to 0 when we added the last element. Now after that, can we enqueue at 0th index or not? That depends on whether count reaches max size or not.
+Similarly when we remove the last element, front should be 0. Now after that, can we dequeue or not? That depends on whether the count remains 0 or not.
 
 class CircularQueue {
   constructor(size) {
@@ -1004,3 +991,13 @@ console.log(a.dequeue());
 
 a.enqueue(40);
 console.log(a);
+
+
+In linear queue, we use currentSize for enqueue and dequeue both. For enqueue we add element at currentSize index, and when we dequeue we delete the 1st element and move the whole array and reduce current size. So let's say size=3. I enqueued 22,23,24 then I ran dequeue so 22 gets deleted so currentSize=2, and enqueued 999 so this 999 gets added at the end of that array [23,24,999] which is correct in queue - enqueue happened at the end.
+In circular queue size=3, I enqueued 22,23,24, then I ran dequeue so 22 gets deleted, and enqueued 999. This 999 gets added at the start of the array [999,23,24]. Here array wise 999 added at start but queue wise it added at the end, since it is circular and represented in linear structure that is why it seems like that. The rear pointer determines where the "end" actually is, not the array index.
+Similarly wherever the front is, that is start of the queue not array index, so enqueue always happens at the end of queue and dequeue happens always at start of the queue.
+
+front === rear can mean both empty AND full! That's why we need currentSize to distinguish between them:
+currentSize === 0 → Empty
+currentSize === maxSize → Full
+front & rear these automatically become equal if queue is full or empty so no need to check that separately - currentSize alone tells us everything we need to know about the queue's state.
