@@ -1001,3 +1001,8 @@ front === rear can mean both empty AND full! That's why we need currentSize to d
 currentSize === 0 → Empty
 currentSize === maxSize → Full
 front & rear these automatically become equal if queue is full or empty so no need to check that separately - currentSize alone tells us everything we need to know about the queue's state.
+
+### Selection sort
+Selection sort is called "selection" because it repeatedly selects the smallest (or largest) element from the unsorted portion and places it in its correct position.
+
+Selection sort and bubble sort both have time complexity O(n²) and space complexity O(1), but selection sort is better because for the same array, selection sort makes much fewer swaps because it first finds the correct index, then swaps it once, whereas bubble sort keeps swapping until each element reaches its correct position. Thus selection sort is better because fewer swaps = fewer memory operations = faster execution.
