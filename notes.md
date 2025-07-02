@@ -1006,3 +1006,93 @@ front & rear these automatically become equal if queue is full or empty so no ne
 Selection sort is called "selection" because it repeatedly selects the smallest (or largest) element from the unsorted portion and places it in its correct position.
 
 Selection sort and bubble sort both have time complexity O(n²) and space complexity O(1), but selection sort is better because for the same array, selection sort makes much fewer swaps because it first finds the correct index, then swaps it once, whereas bubble sort keeps swapping until each element reaches its correct position. Thus selection sort is better because fewer swaps = fewer memory operations = faster execution.
+
+### Insertion sort
+Why it's called "Insertion" Sort:
+It takes each unsorted element one by one and inserts it into its correct position within the already sorted portion of the array.
+
+**When array is small and nearly sorted**, insertion sort is better because even though it has to shift elements, there aren't many shifts needed.
+
+**But if array is too big and not at all sorted**, then among the 3, selection sort is better because for each i it does only 1 swap instead of shifting all elements like insertion sort does. So less memory operations for large completely unsorted arrays compared to insertion sort.
+
+**Bubble sort is always the poorest** since it always does unnecessary swaps regardless of array size, partially sorted or not at all sorted, so always has the biggest memory operations.
+
+**Summary:**
+- **Small/nearly sorted → Insertion sort wins**
+- **Large/completely random → Selection sort wins** 
+- **Bubble sort → Always loses**
+
+# Sorting Algorithms Comparison
+**Array: [1, 2, 10, 5]**
+
+## Bubble Sort
+**Pass 1:**
+- 1 compared with 2 ✓
+- 2 compared with 10 ✓  
+- 10 compared with 5 → swap 10 and 5
+- **Operations: 4**
+
+**Pass 2:**
+- 1 compared with 2 ✓
+- 2 compared with 5 ✓
+- **Operations: 2**
+
+**Pass 3:**
+- 1 compared with 2 ✓
+- **Operations: 1**
+
+**Total = 7 operations**
+
+## Selection Sort
+**Pass 1:** Find min from [1,2,10,5]
+- 1 compared with 2, 1 compared with 10, 1 compared with 5
+- **Operations: 3**
+
+**Pass 2:** Find min from [2,10,5]  
+- 2 compared with 10, 2 compared with 5
+- **Operations: 2**
+
+**Pass 3:** Find min from [10,5]
+- 10 compared with 5 → swap 10 and 5
+- **Operations: 2**
+
+**Pass 4:** Last element 10 remains in place
+- **Operations: 0**
+
+**Total = 7 operations**
+
+## Insertion Sort
+**Insert 2:**
+- 2 compared with 1, already in place
+- **Operations: 1**
+
+**Insert 10:**
+- 10 compared with 2, already in place  
+- **Operations: 1**
+
+**Insert 5:**
+- 5 compared with 10 → shift 10
+- 5 compared with 2 → stop, put 5 in position
+- **Operations: 3**
+
+**Total = 5 operations**
+---
+## Conclusion
+That is why all 3 have time complexity of **O(n²)** and space complexity of **O(1)**, but still **insertion sort is better** for partially sorted arrays.
+
+# Sorting Algorithms Quick memory Notes
+
+## Bubble Sort
+- **Loops:** i=0 to lastIndex-1, j=0 to lastIndex-1-i
+- **Action:** Compare j with j+1, swap if left > right
+- **Result:** Biggest element moves to end each pass
+
+## Selection Sort
+- **Loops:** i=0 to length, j=i+1 to length (forward)
+- **Action:** Compare array[j] with array[minIndex], update minIndex if smaller, then swap array[i] with array[minIndex]
+- **Result:** Builds sorted part from left
+
+## Insertion Sort
+- **Loops:** i=1 to length, j=i-1 to 0 (backward)
+- **Action:** Compare array[j] with temp, shift array[j] to array[j+1] if bigger, then insert temp at array[j+1]
+- **Result:** Inserts each element in right position
