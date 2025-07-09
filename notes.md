@@ -839,7 +839,14 @@ Let's break down the code step by step for `fibon(4)`.
   {2: 1, 3: 2}
   {2: 1, 3: 2, 4: 3}
   ```
+
 ### algorithm
+
+### fibonacci  
+prev, curr, next approach: time O(n), space O(1) (it only stores 3 variables total, regardless of n)
+Recursive with memory: time O(n), space O(n) callstack + memory = O(n) + O(n) = O(n)
+Recursive without memory: time O(2^n),because in each level it calls fn in 2^n rate,2,4,8,16 times this way, that is why o(2^n), space O(n) due to callstack
+Array approach: time O(n), space O(n)
 
 Brute force = Trying every possibility to find the solution
 Linear Search is a brute force approach because it checks every element in the list one by one until it finds the target or finishes checking all elements.
