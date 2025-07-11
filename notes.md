@@ -1103,3 +1103,36 @@ That is why all 3 have time complexity of **O(n²)** and space complexity of **O
 - **Loops:** i=1 to length, j=i-1 to 0 (backward)
 - **Action:** Compare array[j] with temp, shift array[j] to array[j+1] if bigger, then insert temp at array[j+1]
 - **Result:** Inserts each element in right position
+
+# topK elements from array (using bucket sort)
+**Nested loop means O(n²) because inner loop for each j it runs for all i of outer loop that is why O(n²), but here each bucket is not running for all buckets, each bucket runs once for itself, inner loop just extracts the element from that bucket not run that bucket for all i's that is here it is O(n) not O(n²)**
+
+**But wait, in worst case inner loop keeps extracting all elements from all buckets, so this also huge time complexity right?**
+
+* **We can only extract what we put in!**
+* Original array has n elements
+* We put those same n elements into buckets
+* We can only extract those same n elements back out
+* **Total extractions = n (not n²)**
+
+*The third nested loop (outer + inner together) is O(n), not separate O(n) + O(n). the outer loop and inner loop they run combine n times, making the complexity O(n).
+
+If you take that array and put a simple loop, it will run n times.
+The inner loop & outer loop in the code also runs total n times despite being nested.
+that is why O(n)
+
+**So,**
+
+**Time Complexity: O(n)**
+* First loop counts each number: O(n)
+* Second loop fills buckets: O(n)
+* Third nested loop gets top k: O(n) **[This includes both outer and inner loop together]**
+* Total: O(3n) ~ O(n)
+
+**Space Complexity: O(n)**
+* `map` object stores each unique number: O(n)
+* `bucketsArray` has n+1 slots: O(n)
+* `result` array stores k elements: O(k)
+* Total: O(n)
+
+
