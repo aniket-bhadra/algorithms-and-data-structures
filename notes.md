@@ -489,7 +489,7 @@ Total iterations: 22 (square root steps).
 - In both cases, operations grow at a **logarithmic rate** compared to `n`.
 
 #### **`O(√n)`**
-- Grows faster than `O(log n)` but slower than `O(n)`, so it’s **not equal to linear time**.
+- Grows faster than `O(log n)` but much slower than `O(n)`, so it’s **not equal to linear time**.
 - **it can't be considered equal to `n` in Big-O**, because it grows **much slower** than `n`.
 
 #### **`O(n/2)`**
