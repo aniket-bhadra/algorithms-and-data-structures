@@ -255,6 +255,16 @@ O (Big-O) → the upper bound — algorithm will take at most this much in that 
 Complexity gives you the growth category (linear, quadratic, etc.), but Big-O, Omega, and Theta tell you the actual performance range within that category — and this range is completely different for each algorithm's behavior!
 Same linear relationship doesn't mean same bounds: linear search can be Ω(1) to O(n), while printing all elements is always Ω(n) to O(n), — the category is shared, but the performance story is unique!
 
+Big O complexity is NOT about exact count - it's about how things grow when input gets bigger.**
+
+O(n²) doesn't mean exactly n² operations for n=5. It means when n increases (5→6→7→1000), the operations/memory grows like n² pattern.**
+
+O(1) doesn't mean 1 variable - algorithm can use 100 variables, but when n increases, that count stays the same.**
+
+It's NEVER the exact count - it's the growth pattern.**
+
+It's always about the rate of growth, not exact count.**
+
 ### Objects- Big-O
 
 insert/remove an property - time complexity - O(1)
@@ -1136,3 +1146,53 @@ that is why O(n)
 * Total: O(n)
 
 
+### Quick Sort
+### Problems in original code
+
+1. for already sorted subarray recursive calls happening which leads to more operations even if subarray is sorted
+
+2. Because of left,right arrays space complexity is O(n²) **AND** call stack adds O(n) more space
+
+3.  - because of too many recursive calls there is risk of stack overflow
+
+why space complexity is O(n²)?
+**Call stack = O(n):** ✅ for each element recursive calls happening and each recursive call adds a function on stack, so O(n)
+
+**For left,right:** ✅ 
+- n=3: stores 3 elements
+- n=4: stores 6 elements  
+- n=5: stores 10 elements
+- n=1000, stores ~499,500 elements which is very close to n²/2 = 500,000.
+**The larger n becomes, the closer the actual element count gets to exactly n²/2.**
+**So for n it's taking n²/2 space which = O(n²) (ignoring constant)** ✅
+
+**Total space complexity = O(n) + O(n²) = O(n²)**
+
+time complexity O(n²)?
+
+**Time complexity is O(n²) because if 4 elements then 1st level loop runs 3 times = 3 operations, level 2 loop runs 2 times = 2 operations, level 3 loop runs 1 time = 1 operation, level 4 returns immediately. So total for n=4 is 6 operations. Same way for n=5 = 10 operations. Totaling each level operations, for n=1000 = ~499,500 operations total across all levels, which is very close to n²/2 = 500,000. That's O(n²).**
+
+**complexity worst case vs avg case:**
+
+**Worst case (sorted array):**
+- **Time:** n recursion levels × n loop work in each recursion level = O(n²)
+- **Space:** n recursion levels × n memory slots used across all recursion levels (left/right arrays) + O(n) call stack = O(n²)
+
+**Average case (balanced splits):**
+- **Time:** log n recursion levels × n loop work in each recursion level = O(n log n)
+- **Space:** log n recursion levels × n memory slots used across all recursion levels (left/right arrays) + O(log n) call stack = O(n log n)
+
+**Key insight:** The loop always does O(n) work and uses O(n) memory per level - what changes is the number of recursion levels (n vs log n).
+
+**Worst case space is O(n²) because for sorted array: 3 elements = 3 memory slots used & 3 operations executed, for 4 sorted elements = 6 memory slots and 6 operations executed... n=1000 = ~499,500 operations and memory slots which is very close to n²/2 = 500,000 used, that is why O(n²) for both time and space.**
+
+**But average case (balanced splits): 3 elements = 3 memory slots used & 3 operations executed, for 4 elements = 4 memory slots and 4 operations executed, for 8 elements = 8 memory slots and 8 operations executed... n=1000 = ~1000 operations and memory slots which is close to n × log n = 1000 × 10 = 10,000 used, that is why O(n log n) for both time and space.**
+
+**Key difference: Balanced splits use much fewer levels, so total work is n × log n instead of n²/2.**
+
+**So basically for worst case already sorted array [1,2,3,4,5,6,7,8], left and right will be unbalanced and recursion function will be called for each element = 8 levels recursive calls. But for average case [4,2,6,1,3,5,7,8], left and right will be balanced so recursion function will not be called for each element = 3 levels recursive calls. The bigger the array, the bigger the difference between levels - for n=1000, it's huge (1000 vs 10). And each level takes n operations due to loop and n memory slots due to left,right arrays. That's why:**
+
+**Time complexity:** n×log n = O(n log n) and n×n = O(n²)
+**Space complexity:** n×log n + O(log n) call stack = O(n log n) and n×n + O(n) call stack = O(n²)
+
+**Here for time complexity n = no of operations, for space complexity n = no of memory slots.**
