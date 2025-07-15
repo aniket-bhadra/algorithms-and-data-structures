@@ -1196,3 +1196,15 @@ time complexity O(n²)?
 **Space complexity:** n×log n + O(log n) call stack = O(n log n) and n×n + O(n) call stack = O(n²)
 
 **Here for time complexity n = no of operations, for space complexity n = no of memory slots.**
+
+***Total space complexity in worst case actually = input O(n) + returned array O(n) + call stack O(n) + left/right variables O(n²) = O(n²)
+
+
+**When there is nested loop, j runs for each i (outer loop) = O(n²) time, and j creates variables for each i = O(n²) space.**
+
+**In quicksort:**
+* **Each recursive call = outer loop (i)**
+* **Inside each recursive call, the for loop = inner loop (j)** for time
+* **Inside each recursive call, the left/right arrays = inner loop variables (j)** for space
+* **That is why it is O(n²) time, because here also for each recursive call (each i) that for loop (the j) is running.**
+* **That is why it is O(n²) space, because here also for each recursive call (each i) those left,right arrays (the j variables) are being created.**
