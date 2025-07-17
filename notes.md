@@ -1208,3 +1208,146 @@ time complexity O(n²)?
 * **Inside each recursive call, the left/right arrays = inner loop variables (j)** for space
 * **That is why it is O(n²) time, because here also for each recursive call (each i) that for loop (the j) is running.**
 * **That is why it is O(n²) space, because here also for each recursive call (each i) those left,right arrays (the j variables) are being created.**
+
+### Hybrid QuickSort
+
+Small arrays: quicksort Overhead(recursion + partitioning + swapping + O(n log n)) > insertion sort Complexity O(n²)
+Large arrays: insertion sort Complexity O(n²) > quicksort [Overhead + O(n log n) complexity]
+That's why around 10-15 elements the algorithm switches from insertion ←→ quicksort!
+
+why to choose insertion sort in hybrid sort?
+For small completely unsorted arrays: Selection sort beats (insertion, quick, bubble)
+
+For small partially sorted/already sorted arrays: Insertion sort beats (selection, quick, bubble)
+
+That's why hybrid sort uses insertion sort - considering on average we get partly sorted data (Most real-world data has some existing order), and insertion sort handles the common case (partial sorting) much better than selection sort.
+
+Selection sort's advantage on unsorted data is marginal
+Insertion sort's advantage on sorted/partially sorted data is significant
+
+Since most real-world data tends to have some existing order, the hybrid algorithm chooses insertion sort because its big wins on common cases outweigh its small losses on worst cases
+
+# why balanced partitions means less recursive call?
+
+## Balanced Partitions (Good Pivot):
+```
+[1,2,3,4,5,6,7,8] → pivot = 4
+[1,2,3] [4] [5,6,7,8]
+   ↓              ↓
+[1,2] [3]      [5,6] [7,8]
+  ↓              ↓     ↓
+[1] [2]        [5] [6] [7] [8]
+```
+**Depth = 3 levels**
+
+## Unbalanced Partitions (Bad Pivot):
+```
+[1,2,3,4,5,6,7,8] → pivot = 1
+[] [1] [2,3,4,5,6,7,8]
+        ↓
+       [2] [3,4,5,6,7,8]
+             ↓
+            [3] [4,5,6,7,8]
+                  ↓
+                 [4] [5,6,7,8]
+                      ↓
+                     [5] [6,7,8]
+```
+**Depth = 7 levels**
+
+## The Key Difference:
+- **Balanced:** Each level cuts the problem in half → **log n levels**
+- **Unbalanced:** Each level only removes one element → **n levels**
+
+**More levels = more recursive calls = worse performance**
+
+That's why balanced partitions (from good pivots) give us O(n log n) while unbalanced partitions give us O(n²)!
+
+that selecting good pivot is very imp
+So this part here we actually select proper pivot by ensuring that 
+**arr[low] ≤ arr[mid] ≤ arr[high]**
+
+const mid = Math.floor((low + high) / 2);
+  if (arr[mid] < arr[low]) swap(arr, low, mid);
+  if (arr[high] < arr[low]) swap(arr, low, high);
+  if (arr[high] < arr[mid]) swap(arr, mid, high);
+
+This is important because this way we choose a better pivot which makes sure of balanced partitions which ensures fewer recursive calls.
+
+With these 3 lines we actually sort low, mid, high and then choose pivot as mid.
+
+**Why mid?**
+- **For low:** Most elements > low → unbalanced partition
+- **For high:** Most elements < high → unbalanced partition  
+- **Bad pivots**
+
+**For mid:** Balanced partition → good pivot
+
+We sort them to **find the median value**, which makes the best pivot choice.
+
+- better pivot → balanced partitions → fewer recursive calls → better performance!
+
+**then mid Why move to end?**
+
+The partition algorithm expects the pivot to be at `arr[high]` (the last position). The algorithm compares all elements from `low` to `high-1` against `arr[high]`, then puts the pivot in its final correct position.
+
+If the pivot was in the middle somewhere, the algorithm would get confused about what to compare against and where to place elements.
+
+So: median selection → move to end → partition can work properly.
+
+<!-- code -->
+function quickSort(arr, low = 0, high = arr.length - 1) {
+  if (low < high) {
+    <!-- // Use insertion sort for small subarrays (optimization) -->
+    if (high - low < 10) {
+      insertionSort(arr, low, high);
+      return arr;
+    }
+    
+    const pi = partition(arr, low, high);
+    quickSort(arr, low, pi - 1);
+    quickSort(arr, pi + 1, high);
+  }
+  return arr;
+}
+
+function partition(arr, low, high) {
+  <!-- // Median-of-three pivot selection for better performance -->
+  const mid = Math.floor((low + high) / 2);
+  if (arr[mid] < arr[low]) swap(arr, low, mid);
+  if (arr[high] < arr[low]) swap(arr, low, high);
+  if (arr[high] < arr[mid]) swap(arr, mid, high);
+  swap(arr, mid, high); // Move median to end
+  
+  const pivot = arr[high];
+  let i = low - 1;
+  
+  for (let j = low; j < high; j++) {
+    if (arr[j] <= pivot) {
+      i++;
+      swap(arr, i, j);
+    }
+  }
+  swap(arr, i + 1, high);
+  return i + 1;
+}
+
+function insertionSort(arr, low, high) {
+  for (let i = low + 1; i <= high; i++) {
+    const key = arr[i];
+    let j = i - 1;
+    while (j >= low && arr[j] > key) {
+      arr[j + 1] = arr[j];
+      j--;
+    }
+    arr[j + 1] = key;
+  }
+}
+
+function swap(arr, i, j) {
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+}
+
+swap(mid, high); // meaning: put pivot at end
+swap(high, mid); // put end into mid (wrong!)
+logic gives same output, but semantics (intention) is wrong, which can break logic in more complex cases.
