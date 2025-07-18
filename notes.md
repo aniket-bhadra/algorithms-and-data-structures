@@ -1351,3 +1351,14 @@ function swap(arr, i, j) {
 swap(mid, high); // meaning: put pivot at end
 swap(high, mid); // put end into mid (wrong!)
 logic gives same output, but semantics (intention) is wrong, which can break logic in more complex cases.
+
+base conditions
+**Condition 1**: `low >= high` directly returns (subarray ≤ 1 element). **Condition 2**: `high - low < 10` calls insertion sort and returns immediately, avoiding recursion for small subarrays.
+
+### time & space complexity
+Even with median-of-three pivot selection and hybrid optimization, the algorithm still has:
+
+**Average case:** Θ(n log n) time, O(log n) space (due to call stack)
+**Worst case:** O(n²) time, O(n) space (due to call stack)
+
+The intelligent pivot selection and insertion sort optimization make the worst case much less likely but don't eliminate it - unbalanced partitions can still occur with specially crafted inputs.
