@@ -1362,3 +1362,15 @@ Even with median-of-three pivot selection and hybrid optimization, the algorithm
 **Worst case:** O(n²) time, O(n) space (due to call stack)
 
 The intelligent pivot selection and insertion sort optimization make the worst case much less likely but don't eliminate it - unbalanced partitions can still occur with specially crafted inputs.
+
+### print subarray with maximum subarray sum
+
+We start from index 0, assuming the best subarray starts and ends there: `start = end = tempStart = 0`. From `i = 1`, we check:
+→ Should we **start new** (`array[i] > curr + array[i]`)
+→ Or **extend** (`curr + array[i] > array[i]`)?
+
+✅ tempStart is updated tempStart = i only when we start fresh (array[i] > curr + array[i])
+✅ start updates only when a new best is found (i.e., curr > max), and **start** value is set whatever tempStart was last set.
+✅ unlike start, end got updated with current element index~~,~~ every time when a new best is found~~,~~**.**
+✅ This way, the subarray grows
+
