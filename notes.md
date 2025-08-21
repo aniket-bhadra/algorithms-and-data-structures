@@ -1374,3 +1374,16 @@ We start from index 0, assuming the best subarray starts and ends there: `start 
 ✅ unlike start, end got updated with current element index~~,~~ every time when a new best is found~~,~~**.**
 ✅ This way, the subarray grows
 
+### mergeSort
+we have taken array dividing into 2 pieces and recursively keeps calling with those parts and keeps dividing, inside the fn if arr.length <=1 we return the array, if inside the fn array.length >1 then we pass the left,right to merge and return whatever merge result meaning if arr.length>1 then we sort the array and merge then return from each recursive call
+
+- Space complexity:
+At each level of recursion, we create arrays of sizes: n/2 + n/2, then n/4 + n/4 + n/4 + n/4, then n/8 + n/8 + ... etc. When you sum all these fractions across all levels: (n/2 + n/2) + (n/4 + n/4 + n/4 + n/4) + ... = n total space created from slicing at each of the log n recursion levels
+It won't be log n * n because after each recursion call finishes that temporary space gets freed up and next recursive call space is replaced so we never take more than n, each recursion call space is replaced by next recursion call so never more than n space so space complexity is only n
+and the return from the merge functions those arrays are the same temporary array during recursion, The temporary arrays that hold n elements during recursion ARE the same space that eventually becomes the returned result
+so space complexity = n + log n = O(n)
+
+- Time complexity: total level * work at every level
+so, For time complexity:
+log n levels of recursion. At each level, the merge operations process n/2 + n/2 then n/4 + n/4+n/4 + n/4 + n/8 + ... = n total elements being merged at every level, So total time = log n levels × n = O(n log n)
+
