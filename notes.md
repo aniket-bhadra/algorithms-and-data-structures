@@ -1387,3 +1387,89 @@ so space complexity = n + log n = O(n)
 so, For time complexity:
 log n levels of recursion. At each level, the merge operations process n/2 + n/2 then n/4 + n/4+n/4 + n/4 + n/8 + ... = n total elements being merged at every level, So total time = log n levels × n = O(n log n)
 
+# In-Place Merge Sort Complete Guide
+
+## Algorithm Overview
+**Merge Sort = "Split then Combine"**
+1. **Divide** array into single elements
+2. **Merge** sorted pairs back up until complete
+
+## Key Concepts
+
+### Pointer Setup
+- `leftPointer = start` → tracks current position in left array
+- `rightPointer = mid + 1` → tracks current position in right array  
+- Both point to the **first index** of their respective arrays
+
+### Pre-Merge Check: Early Exit Optimization
+```javascript
+if (arr[mid] <= arr[rightPointer]) return;
+```
+
+**Logic:**
+- `arr[mid]` = **largest element** of left array (since left is sorted)
+- `arr[rightPointer]` = **smallest element** of right array (since right is sorted)
+- **If largest_left ≤ smallest_right** → entire array already sorted!
+- **No work needed** → return immediately
+
+### Merge Process: Insertion Sort Approach
+
+**Case 1: Element in correct position**
+- `arr[leftPointer] <= arr[rightPointer]` → leftPointer++
+
+**Case 2: Need to move element**
+1. Store `arr[rightPointer]` value
+2. Shift elements right: `arr[i] = arr[i-1]`
+3. Continue until `index == leftPointer`
+4. Insert stored value at `leftPointer`
+5. Update all pointers:
+   - `leftPointer++` → done with this position
+   - `rightPointer++` → done with this position  
+   - `mid++` → boundary shifted (left array grew by 1)
+
+### Loop Termination
+**Outer while loop:** `while (leftPointer <= mid && rightPointer <= right)`
+
+**Usually stops when:**
+- `rightPointer > right` → right array exhausted (most common)
+- Why? We keep moving elements from right to left, so right array shrinks
+
+**Sometimes stops when:**
+- `leftPointer > mid` → left array processed completely
+- Happens when left part has many elements already in correct order
+
+## Recursive Execution Tree
+
+```
+mergeSort([5,2,4,6,1,3], 0, 5)
+├── mergeSort([5,2,4], 0, 2)
+│   ├── mergeSort([5,2], 0, 1) 
+│   │   ├── mergeSort([5], 0, 0) ✅ BASE CASE
+│   │   ├── mergeSort([2], 1, 1) ✅ BASE CASE
+│   │   └── merge([5,2]) → [2,5]
+│   ├── mergeSort([4], 2, 2) ✅ BASE CASE
+│   └── merge([2,5,4]) → [2,4,5]
+└── mergeSort([6,1,3], 3, 5)
+    ├── mergeSort([6], 3, 3) ✅ BASE CASE
+    ├── mergeSort([1,3], 4, 5)
+    │   ├── mergeSort([1], 4, 4) ✅ BASE CASE
+    │   ├── mergeSort([3], 5, 5) ✅ BASE CASE
+    │   └── merge([1,3]) → [1,3]
+    └── merge([6,1,3]) → [1,3,6]
+└── merge([2,4,5,1,3,6]) → [1,2,3,4,5,6]
+```
+
+## Critical Guarantee
+
+**Before calling `merge(arr, start, mid, end)`:**
+- Array from `start` to `mid` is **already sorted** ✅
+- Array from `mid+1` to `end` is **already sorted** ✅
+
+**This guarantee enables:**
+- The early exit optimization check
+- The insertion-sort style merging to work correctly
+- Overall O(n log n) time complexity
+
+## Complexity
+- **Time:** O(n log n)
+- **Space:** O(1) - true in-place sorting
