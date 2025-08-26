@@ -1470,6 +1470,38 @@ mergeSort([5,2,4,6,1,3], 0, 5)
 - The insertion-sort style merging to work correctly
 - Overall O(n log n) time complexity
 
-## Complexity
-- **Time:** O(n log n)
-- **Space:** O(1) - true in-place sorting
+
+## In-Place Merge Sort with Shifting/Rotation Complexity Analysis
+- **Time:** O(n² log n)
+  - The inner `while (index !== left)` loop shifts array elements and runs up to O(n) times for each iteration of the outer loop
+  - This happens for each of the O(log n) levels in the recursion
+  - Total: O(n) × O(log n) = O(n² log n)
+- **Space:** O(log n) for the call stack
+
+### Key Insight
+When implementing in-place merge sort with shifting/rotation, it's always O(n² log n) because **you cannot achieve a true in-place merge sort with O(n log n) time complexity and O(1) space complexity.**
+
+## Standard Sorting Algorithms Comparison
+
+### Standard Merge Sort
+- **Time Complexity:** O(n log n) (always - consistent performance)
+- **Space Complexity:** O(n) (requires extra temporary arrays)
+
+### QuickSort
+- **Time Complexity:**
+  - **Average/Best Case:** O(n log n)
+  - **Worst Case:** O(n²) (highly unlikely with good pivot selection)
+- **Space Complexity:** O(log n) (due to recursion stack)
+
+## Summary
+
+**QuickSort:** O(n log n) time average, O(log n) space ✅
+
+**True In-Place Merge Sort:** O(n log n) time + O(1) or O(log n) space ❌ **Does not exist**
+
+### Best Possible Options:
+- **Time: O(n log n) + Space: O(n)** → Standard merge sort
+- **Time: O(n log n) average + Space: O(log n)** → QuickSort (recommended for in-place sorting)
+
+ If you need the best performance regardless of space complexity, use Merge Sort. If you need in-place sorting with the best performance, then QuickSort with a partitioning algorithm is better.
+
