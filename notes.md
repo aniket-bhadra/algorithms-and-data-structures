@@ -1505,3 +1505,14 @@ When implementing in-place merge sort with shifting/rotation, it's always O(n² 
 
  If you need the best performance regardless of space complexity, use Merge Sort. If you need in-place sorting with the best performance, then QuickSort with a partitioning algorithm is better.
 
+### implement a stack using queue
+push- o(1) but pop becomes o(n) if we implement stack using queue
+Stack or queue using array → random access allowed.
+
+Stack using queue or queue using stack → must restrict to the operations of the target structure only. random access is not allowed
+
+push(x) → Time O(1), Space O(1)
+pop() → Time O(n), Space O(1)
+top() → Time O(n), Space O(1)
+empty() → Time O(1), Space O(1)
+Total storage = O(n) for n elements in the queue.
