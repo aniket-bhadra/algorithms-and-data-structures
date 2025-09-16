@@ -1516,3 +1516,19 @@ pop() → Time O(n), Space O(1)
 top() → Time O(n), Space O(1)
 empty() → Time O(1), Space O(1)
 Total storage = O(n) for n elements in the queue.
+
+### implement a queue using stack
+The two-stack approach works for a linear queue.
+For a circular queue, you need front and rear pointers and modulo arithmetic.
+That requires indexing/random access, which you cannot do with pure stacks.
+Implementing a circular queue using only stacks is complex and highly inefficient.
+Circular queues work well with arrays, because arrays support indexing and random access.
+
+enqueue(x) → Time O(1),   Space O(1)
+dequeue()  → Time Amortized O(1), Worst O(n), Space O(1)
+peek()     → Time Amortized O(1), Worst O(n), Space O(1)
+empty()    → Time O(1),   Space O(1)
+
+Total storage = O(n) for n elements in the queue.
+
+Amortized means the **average time per operation**, where occasional costly operations are balanced out by many cheap ones.
