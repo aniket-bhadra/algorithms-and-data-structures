@@ -1374,6 +1374,7 @@ We start from index 0, assuming the best subarray starts and ends there: `start 
 ✅ unlike start, end got updated with current element index~~,~~ every time when a new best is found~~,~~**.**
 ✅ This way, the subarray grows
 
+we start of thinking that max subarray is s=0,e=0,temp=0 then basically temp will update every time when array[i] alone is better than array[i]+curr, temp will hold that index. but s will only update when this fresh start (temp) actually is the new maximum until now, so s does not change immediately when array[i] wins, it only gets updated when array[i] wins and this win makes a new maximum until now. when array[i]+curr wins, we check if this value is the new maximum until now, if yes then we update e with current index, and s also gets updated by the last temp. so s only gets updated with current index when array[i] > array[i]+curr and array[i] is the new maximum. e gets updated with current index every time array[i]+curr > array[i] and this value is the new maximum. so this way s gets locked in and e keeps moving to draw the subarray.
 ### mergeSort
 we have taken array dividing into 2 pieces and recursively keeps calling with those parts and keeps dividing, inside the fn if arr.length <=1 we return the array, if inside the fn array.length >1 then we pass the left,right to merge and return whatever merge result meaning if arr.length>1 then we sort the array and merge then return from each recursive call
 
