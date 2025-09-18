@@ -1533,3 +1533,6 @@ empty()    → Time O(1),   Space O(1)
 Total storage = O(n) for n elements in the queue.
 
 Amortized means the **average time per operation**, where occasional costly operations are balanced out by many cheap ones.
+
+### min stack
+we push current minimum to minStack again, when new value ≥ current minimum because this keeps both stack and minStack same length. so while popping we can directly pop both stacks without any extra check.
