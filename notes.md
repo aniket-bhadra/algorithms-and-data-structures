@@ -1456,8 +1456,171 @@ We start from index 0, assuming the best subarray starts and ends there: `start 
 ✅ This way, the subarray grows
 
 we start of thinking that max subarray is s=0,e=0,temp=0 then basically temp will update every time when array[i] alone is better than array[i]+curr, temp will hold that index. but s will only update when this fresh start (temp) actually is the new maximum until now, so s does not change immediately when array[i] wins, it only gets updated when array[i] wins and this win makes a new maximum until now. when array[i]+curr wins, we check if this value is the new maximum until now, if yes then we update e with current index, and s also gets updated by the last temp. so s only gets updated with current index when array[i] > array[i]+curr and array[i] is the new maximum. e gets updated with current index every time array[i]+curr > array[i] and this value is the new maximum. so this way s gets locked in and e keeps moving to draw the subarray.
+
 ### mergeSort
 we have taken array dividing into 2 pieces and recursively keeps calling with those parts and keeps dividing, inside the fn if arr.length <=1 we return the array, if inside the fn array.length >1 then we pass the left,right to merge and return whatever merge result meaning if arr.length>1 then we sort the array and merge then return from each recursive call
+
+# Merge Sort - Detailed Variable Tracking
+
+Array: `[8, 3, 1, 7, 0, 10, 2, 5]`
+
+## Function Calls with Variable States:
+
+### **Call 1:** `mergeSort([8,3,1,7,0,10,2,5])`
+```javascript
+// array = [8,3,1,7,0,10,2,5]
+// array.length = 8 > 1, so continue
+// mid = Math.floor(8/2) = 4
+// Need to call: mergeSort(array.slice(0,4)) and mergeSort(array.slice(4))
+// This means: mergeSort([8,3,1,7]) and mergeSort([0,10,2,5])
+```
+**Status:** Waiting for `left` and `right` variables to be assigned
+
+---
+
+### **Call 2:** `mergeSort([8,3,1,7])` (This will become `left` variable in Call 1)
+```javascript
+// array = [8,3,1,7] 
+// array.length = 4 > 1, so continue
+// mid = Math.floor(4/2) = 2
+// Need to call: mergeSort([8,3]) and mergeSort([1,7])
+```
+**Status:** Waiting for its own `left` and `right` variables
+
+---
+
+### **Call 3:** `mergeSort([8,3])` (This will become `left` variable in Call 2)
+```javascript
+// array = [8,3]
+// array.length = 2 > 1, so continue  
+// mid = Math.floor(2/2) = 1
+// Need to call: mergeSort([8]) and mergeSort([3])
+```
+**Status:** Waiting for its own `left` and `right` variables
+
+---
+
+### **Call 4:** `mergeSort([8])` (This will become `left` variable in Call 3)
+```javascript
+// array = [8]
+// array.length = 1 <= 1, so return array
+// RETURNS [8]
+```
+
+**Now back in Call 3:**
+```javascript
+// left = [8] (just returned from Call 4)
+// Still need right variable...
+```
+
+---
+
+### **Call 5:** `mergeSort([3])` (This will become `right` variable in Call 3)
+```javascript
+// array = [3]  
+// array.length = 1 <= 1, so return array
+// RETURNS [3]
+```
+
+**Now back in Call 3:**
+```javascript
+// left = [8]
+// right = [3] (just returned from Call 5)  
+// return merge([8], [3])
+```
+
+---
+
+### **Call 6:** `merge([8], [3])` (Called from Call 3)
+```javascript
+// left = [8], right = [3]
+// i=0, j=0
+// left[0]=8, right[0]=3
+// 8 > 3, so result.push(3), j++
+// i=0, j=1 -> j >= right.length, exit while loop
+// return [...[3], ...[8].slice(0)] = [3,8]
+// RETURNS [3,8]
+```
+
+**Call 3 completes:**
+```javascript 
+// RETURNS [3,8] (from merge)
+```
+
+**Now back in Call 2:**
+```javascript
+// left = [3,8] (just returned from Call 3)
+// Still need right variable...
+```
+
+---
+
+### **Call 7:** `mergeSort([1,7])` (This will become `right` variable in Call 2)
+```javascript
+// array = [1,7]
+// array.length = 2 > 1, so continue
+// mid = Math.floor(2/2) = 1  
+// Need to call: mergeSort([1]) and mergeSort([7])
+```
+
+---
+
+### **Call 8:** `mergeSort([1])` → **RETURNS [1]**
+
+### **Call 9:** `mergeSort([7])` → **RETURNS [7]**
+
+### **Call 10:** `merge([1], [7])` → **RETURNS [1,7]**
+
+**Call 7 completes:** **RETURNS [1,7]**
+
+**Now back in Call 2:**
+```javascript
+// left = [3,8]  
+// right = [1,7] (just returned from Call 7)
+// return merge([3,8], [1,7])
+```
+
+---
+
+### **Call 11:** `merge([3,8], [1,7])`
+```javascript
+// Compare 3 vs 1 → 1 smaller → result = [1]
+// Compare 3 vs 7 → 3 smaller → result = [1,3]  
+// Compare 8 vs 7 → 7 smaller → result = [1,3,7]
+// Add remaining 8 → result = [1,3,7,8]
+// RETURNS [1,3,7,8]
+```
+
+**Call 2 completes:** **RETURNS [1,3,7,8]**
+
+**Now back in Call 1:**
+```javascript
+// left = [1,3,7,8] (just returned from Call 2)
+// Still need right variable...
+```
+
+---
+
+### **Call 12:** `mergeSort([0,10,2,5])` (This will become `right` variable in Call 1)
+
+Following the same pattern... this eventually **RETURNS [0,2,5,10]**
+
+**Finally back in Call 1:**
+```javascript
+// left = [1,3,7,8]
+// right = [0,2,5,10] (just returned from Call 12) 
+// return merge([1,3,7,8], [0,2,5,10])
+```
+
+---
+
+### **Final Call:** `merge([1,3,7,8], [0,2,5,10])`
+```javascript
+// Final result: [0,1,2,3,5,7,8,10]
+```
+
+
+**Key Point:** Each function waits for its `left` and `right` variables to be filled before it can call `merge()` and return!
 
 - Space complexity:
 At each level of recursion, we create arrays of sizes: n/2 + n/2, then n/4 + n/4 + n/4 + n/4, then n/8 + n/8 + ... etc. When you sum all these fractions across all levels: (n/2 + n/2) + (n/4 + n/4 + n/4 + n/4) + ... = n total space created from slicing at each of the log n recursion levels
@@ -1617,3 +1780,7 @@ Amortized means the **average time per operation**, where occasional costly oper
 
 ### min stack
 we push current minimum to minStack again, when new value ≥ current minimum because this keeps both stack and minStack same length. so while popping we can directly pop both stacks without any extra check.
+
+### Buy and Sell Stock
+You are given an array where each element represents the price of a particular stock on that day.
+Your task is to choose a day to buy and a later day to sell to maximize profit, or return 0 if prices only decrease.
