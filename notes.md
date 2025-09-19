@@ -1147,67 +1147,30 @@ that is why O(n)
 
 
 ### Quick Sort
-### Problems in original code
+# Corrected QuickSort Analysis Notes (Solution 1)
 
-1. for already sorted subarray recursive calls happening which leads to more operations even if subarray is sorted
+## Issues with First QuickSort Implementation:
+1. For already sorted subarray recursive calls happening which leads to more operations
+2. Because of left,right arrays space complexity is **O(n)** and call stack adds **O(n)** more space (worst case) or **O(log n)** (average case)
+3. Because of too many recursive calls there is risk of stack overflow
 
-2. Because of left,right arrays space complexity is O(n²) **AND** call stack adds O(n) more space
+## Time Complexity Analysis:
+**Worst case:** O(n²) - n recursion levels × n loop work per level
+**Average case:** O(n log n) - log n recursion levels × n loop work per level
 
-3.  - because of too many recursive calls there is risk of stack overflow
+## Space Complexity Analysis:
+**Solution 1:** O(n) total
+- Arrays: O(n) + Call stack: O(n) worst case / O(log n) average case = O(n)
 
-why space complexity is O(n²)?
-**Call stack = O(n):** ✅ for each element recursive calls happening and each recursive call adds a function on stack, so O(n)
+**Solution 2:** O(log n) total  
+- Arrays: O(1) + Call stack: O(log n) = O(log n)
 
-**For left,right:** ✅ 
-- n=3: stores 3 elements
-- n=4: stores 6 elements  
-- n=5: stores 10 elements
-- n=1000, stores ~499,500 elements which is very close to n²/2 = 500,000.
-**The larger n becomes, the closer the actual element count gets to exactly n²/2.**
-**So for n it's taking n²/2 space which = O(n²) (ignoring constant)** ✅
+## Key Insight - Why Solution 1 is O(n) not O(n²):
+In each level there are 2 arrays created but it is not we do level1 total array + level2 total array + level3 total array.
 
-**Total space complexity = O(n) + O(n²) = O(n²)**
+When level 1 in call stack in that case only n elements are using space. When level 2, recursive call increases but still n elements are using. Level 3 recursive call increases more, but still n elements are using so it is not that we add all n, since when level 2 takes n elements space it automatically replaces level 1's n space, when level 3 multiple recursive calls comes still the space taken by all recursive calls is n and that n replaces level 2's n space that is why it is always n space.
 
-time complexity O(n²)?
-
-**Time complexity is O(n²) because if 4 elements then 1st level loop runs 3 times = 3 operations, level 2 loop runs 2 times = 2 operations, level 3 loop runs 1 time = 1 operation, level 4 returns immediately. So total for n=4 is 6 operations. Same way for n=5 = 10 operations. Totaling each level operations, for n=1000 = ~499,500 operations total across all levels, which is very close to n²/2 = 500,000. That's O(n²).**
-
-**complexity worst case vs avg case:**
-
-**Worst case (sorted array):**
-- **Time:** n recursion levels × n loop work in each recursion level = O(n²)
-- **Space:** n recursion levels × n memory slots used across all recursion levels (left/right arrays) + O(n) call stack = O(n²)
-
-**Average case (balanced splits):**
-- **Time:** log n recursion levels × n loop work in each recursion level = O(n log n)
-- **Space:** log n recursion levels × n memory slots used across all recursion levels (left/right arrays) + O(log n) call stack = O(n log n)
-
-**Key insight:** The loop always does O(n) work and uses O(n) memory per level - what changes is the number of recursion levels (n vs log n).
-
-**Worst case space is O(n²) because for sorted array: 3 elements = 3 memory slots used & 3 operations executed, for 4 sorted elements = 6 memory slots and 6 operations executed... n=1000 = ~499,500 operations and memory slots which is very close to n²/2 = 500,000 used, that is why O(n²) for both time and space.**
-
-**But average case (balanced splits): 3 elements = 3 memory slots used & 3 operations executed, for 4 elements = 4 memory slots and 4 operations executed, for 8 elements = 8 memory slots and 8 operations executed... n=1000 = ~1000 operations and memory slots which is close to n × log n = 1000 × 10 = 10,000 used, that is why O(n log n) for both time and space.**
-
-**Key difference: Balanced splits use much fewer levels, so total work is n × log n instead of n²/2.**
-
-**So basically for worst case already sorted array [1,2,3,4,5,6,7,8], left and right will be unbalanced and recursion function will be called for each element = 8 levels recursive calls. But for average case [4,2,6,1,3,5,7,8], left and right will be balanced so recursion function will not be called for each element = 3 levels recursive calls. The bigger the array, the bigger the difference between levels - for n=1000, it's huge (1000 vs 10). And each level takes n operations due to loop and n memory slots due to left,right arrays. That's why:**
-
-**Time complexity:** n×log n = O(n log n) and n×n = O(n²)
-**Space complexity:** n×log n + O(log n) call stack = O(n log n) and n×n + O(n) call stack = O(n²)
-
-**Here for time complexity n = no of operations, for space complexity n = no of memory slots.**
-
-***Total space complexity in worst case actually = input O(n) + returned array O(n) + call stack O(n) + left/right variables O(n²) = O(n²)
-
-
-**When there is nested loop, j runs for each i (outer loop) = O(n²) time, and j creates variables for each i = O(n²) space.**
-
-**In quicksort:**
-* **Each recursive call = outer loop (i)**
-* **Inside each recursive call, the for loop = inner loop (j)** for time
-* **Inside each recursive call, the left/right arrays = inner loop variables (j)** for space
-* **That is why it is O(n²) time, because here also for each recursive call (each i) that for loop (the j) is running.**
-* **That is why it is O(n²) space, because here also for each recursive call (each i) those left,right arrays (the j variables) are being created.**
+In second solution no new array is created in recursive levels so it is in place O(1) but the call stack depth is logn so second solution is logn space.
 
 ### Hybrid QuickSort
 
@@ -1216,12 +1179,65 @@ Large arrays: insertion sort Complexity O(n²) > quicksort [Overhead + O(n log n
 That's why around 10-15 elements the algorithm switches from insertion ←→ quicksort!
 
 why to choose insertion sort in hybrid sort?
-For small completely unsorted arrays: Selection sort beats (insertion, quick, bubble)
+For small completely unsorted arrays: Selection sort beats (insertion, quick, bubble) in place sorting
 
-For small partially sorted/already sorted arrays: Insertion sort beats (selection, quick, bubble)
+For small partially sorted/already sorted arrays: Insertion sort beats (selection, quick, bubble) in place sorting
 
+For small arrays, the 2 simplest in-place sorting algorithms are insertion sort and selection sort,
+
+- Already Sorted Array [1,2,3,4,5,6] -> [1,2,3,4,5,6]
+
+Insertion Sort:
+Comparisons: 5
+Swaps: 0
+Total Operations: 5
+
+Selection Sort:
+Comparisons: 15
+Swaps: 0
+Total Operations: 15
+- 🏆 Insertion Sort wins by 200.0% margin!
+
+- Completely Reverse Sorted [6,5,4,3,2,1] ->  [1,2,3,4,5,6]
+Insertion Sort:
+Comparisons: 20
+Swaps: 15
+Total Operations: 35
+
+Selection Sort:
+Comparisons: 15
+Swaps: 3
+Total Operations: 18
+- 🏆 Selection Sort wins by 94.4% margin!
+
+-  Partially Sorted [1,2,5,3,4,6] -> [1,2,3,4,5,6]
+Insertion Sort:
+Comparisons: 7
+Swaps: 2
+Total Operations: 9
+
+Selection Sort:
+Comparisons: 15
+Swaps: 2
+Total Operations: 17
+- 🏆 Insertion Sort wins by 88.9% margin!
+
+- Random Unsorted [4,1,6,2,5,3] -> [1,2,3,4,5,6]
+Insertion Sort:
+Comparisons: 12
+Swaps: 7
+Total Operations: 19
+
+Selection Sort:
+Comparisons: 15
+Swaps: 3
+Total Operations: 18
+- 🏆 Selection Sort wins by 5.6% margin!
+
+Insertion Sort wins average: (200.0 + 88.9) ÷ 2 = 144.45% margin when it wins
+Selection Sort wins average: (94.4 + 5.6) ÷ 2 = 50.0% margin when it wins
 That's why hybrid sort uses insertion sort - considering on average we get partly sorted data (Most real-world data has some existing order), and insertion sort handles the common case (partial sorting) much better than selection sort.
-
+and
 Selection sort's advantage on unsorted data is marginal
 Insertion sort's advantage on sorted/partially sorted data is significant
 
@@ -1229,37 +1245,82 @@ Since most real-world data tends to have some existing order, the hybrid algorit
 
 # why balanced partitions means less recursive call?
 
-## Balanced Partitions (Good Pivot):
-```
-[1,2,3,4,5,6,7,8] → pivot = 4
-[1,2,3] [4] [5,6,7,8]
-   ↓              ↓
-[1,2] [3]      [5,6] [7,8]
-  ↓              ↓     ↓
-[1] [2]        [5] [6] [7] [8]
-```
-**Depth = 3 levels**
+- unbalanced 
+Call 1: [25,24,23,22,21,20] → pivot=25 → splits into [] and [24,23,22,21,20]
+Call 2: [24,23,22,21,20] → pivot=24 → splits into [] and [23,22,21,20] 
+Call 3: [23,22,21,20] → pivot=23 → splits into [] and [22,21,20]
+Call 4: [22,21,20] → pivot=22 → splits into [] and [21,20]
+Call 5: [21,20] → pivot=21 → splits into [] and [20]
+Call 6: [20] → done (single element)
 
-## Unbalanced Partitions (Bad Pivot):
-```
-[1,2,3,4,5,6,7,8] → pivot = 1
-[] [1] [2,3,4,5,6,7,8]
-        ↓
-       [2] [3,4,5,6,7,8]
-             ↓
-            [3] [4,5,6,7,8]
-                  ↓
-                 [4] [5,6,7,8]
-                      ↓
-                     [5] [6,7,8]
-```
-**Depth = 7 levels**
+6 recursive calls total, going 6 levels deep
 
-## The Key Difference:
+Step 1: |quickSort([25,24,23,22,21,20])|                    Depth: 1
+Step 2: |quickSort([25,24,23,22,21,20])|
+        |quickSort([24,23,22,21,20])   |                    Depth: 2
+Step 3: |quickSort([25,24,23,22,21,20])|
+        |quickSort([24,23,22,21,20])   |
+        |quickSort([23,22,21,20])      |                    Depth: 3
+Step 4: |quickSort([25,24,23,22,21,20])|
+        |quickSort([24,23,22,21,20])   |
+        |quickSort([23,22,21,20])      |
+        |quickSort([22,21,20])         |                    Depth: 4
+Step 5: |quickSort([25,24,23,22,21,20])|
+        |quickSort([24,23,22,21,20])   |
+        |quickSort([23,22,21,20])      |
+        |quickSort([22,21,20])         |
+        |quickSort([21,20])            |                    Depth: 5
+Step 6: |quickSort([25,24,23,22,21,20])|
+        |quickSort([24,23,22,21,20])   |
+        |quickSort([23,22,21,20])      |
+        |quickSort([22,21,20])         |
+        |quickSort([21,20])            |
+        |quickSort([20])               |                    Depth: 6 MAX
+
+
+- balanced 
+quickSort([25,24,23,22,21,20]) → pivot=22 → left=[21,20], right=[25,24,23]
+quickSort([21,20]) → pivot=20 → left=[], right=[21]
+quickSort([21]) → done
+quickSort([25,24,23]) → pivot=24 → left=[23], right=[25]
+quickSort([23]) → done
+quickSort([25]) → done
+
+Same 6 calls, but now only 4 levels deep instead of 6
+
+Step 1: |quickSort([25,24,23,22,21,20])|                    Depth: 1
+Step 2: |quickSort([25,24,23,22,21,20])|
+        |quickSort([21,20])            |                    Depth: 2
+Step 3: |quickSort([25,24,23,22,21,20])|
+        |quickSort([21,20])            |
+        |quickSort([21])               |                    Depth: 3 MAX
+Step 4: |quickSort([25,24,23,22,21,20])|
+        |quickSort([25,24,23])         |                    Depth: 2
+Step 5: |quickSort([25,24,23,22,21,20])|
+        |quickSort([25,24,23])         |
+        |quickSort([23])               |                    Depth: 3 MAX
+Step 6: |quickSort([25,24,23,22,21,20])|
+        |quickSort([25,24,23])         |
+        |quickSort([25])               |                    Depth: 3 MAX
+
+The balanced splits don't reduce the total number of recursive calls - they reduce how deep the recursion goes.
+
+Depth = how many function calls are on the stack at the same time
+Balanced = shorter depth = less memory used
+Unbalanced = deeper depth = more memory used, risk of stack overflow
+
+**Balanced splits give O(log n) depth because:**
+Elements are distributed to both left and right parts. Left part executes first, gets popped from call stack, then right part executes. Since only one side is on the call stack at a time, depth reduces roughly by half.
+
+**Unbalanced splits create more depth because:**
+All elements go to one side (other side is empty). All recursive calls for that single side accumulate on the call stack simultaneously, increasing depth drastically.
+
+**Summary:**
+- **Balanced**: Left OR right on stack at a time → reduced depth
+- **Unbalanced**: All calls on one side stack up together → increased depth
+
 - **Balanced:** Each level cuts the problem in half → **log n levels**
 - **Unbalanced:** Each level only removes one element → **n levels**
-
-**More levels = more recursive calls = worse performance**
 
 That's why balanced partitions (from good pivots) give us O(n log n) while unbalanced partitions give us O(n²)!
 
@@ -1295,7 +1356,7 @@ If the pivot was in the middle somewhere, the algorithm would get confused about
 
 So: median selection → move to end → partition can work properly.
 
-<!-- code -->
+```js
 function quickSort(arr, low = 0, high = arr.length - 1) {
   if (low < high) {
     <!-- // Use insertion sort for small subarrays (optimization) -->
@@ -1347,13 +1408,27 @@ function insertionSort(arr, low, high) {
 function swap(arr, i, j) {
   [arr[i], arr[j]] = [arr[j], arr[i]];
 }
-
+```
 swap(mid, high); // meaning: put pivot at end
 swap(high, mid); // put end into mid (wrong!)
 logic gives same output, but semantics (intention) is wrong, which can break logic in more complex cases.
 
 base conditions
 **Condition 1**: `low >= high` directly returns (subarray ≤ 1 element). **Condition 2**: `high - low < 10` calls insertion sort and returns immediately, avoiding recursion for small subarrays.
+
+**1st solution (O(n) space):**
+- At each recursive level, you create left + right arrays
+- Left array + right array = total n elements at that level
+- Even though there are multiple levels, **at any given time** only one level is actively using space
+- When you go deeper, the previous level's arrays are still there, but the **total space used across all active levels is still O(n)**
+- So space complexity = O(n)
+
+**2nd solution (O(log n) space):**
+- No new arrays created (in-place)
+- Only recursive call stack uses space
+- Recursive call depth reduces to O(log n) due to balanced splits
+- So at any time, only O(log n) function calls are on the stack
+- So space complexity = O(log n)
 
 ### time & space complexity
 Even with median-of-three pivot selection and hybrid optimization, the algorithm still has:
@@ -1362,6 +1437,12 @@ Even with median-of-three pivot selection and hybrid optimization, the algorithm
 **Worst case:** O(n²) time, O(n) space (due to call stack)
 
 The intelligent pivot selection and insertion sort optimization make the worst case much less likely but don't eliminate it - unbalanced partitions can still occur with specially crafted inputs.
+
+**The second solution actually does 2 things:**
+
+**a.** Makes the quick sort in-place so no new array is created so O(1) - that is done by those low, high and partition algorithm
+
+**b.** Creates balanced splits so that recursive call levels reduce roughly by half, so time complexity becomes O(n log n) from O(n²) and space becomes O(log n) due to call stack space, and this is done by those intelligent selection of pivot median-of-three
 
 ### print subarray with maximum subarray sum
 
