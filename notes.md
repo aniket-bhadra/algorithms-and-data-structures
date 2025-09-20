@@ -1619,7 +1619,6 @@ Following the same pattern... this eventually **RETURNS [0,2,5,10]**
 // Final result: [0,1,2,3,5,7,8,10]
 ```
 
-
 **Key Point:** Each function waits for its `left` and `right` variables to be filled before it can call `merge()` and return!
 
 - Space complexity:
@@ -1784,3 +1783,14 @@ we push current minimum to minStack again, when new value ≥ current minimum be
 ### Buy and Sell Stock
 You are given an array where each element represents the price of a particular stock on that day.
 Your task is to choose a day to buy and a later day to sell to maximize profit, or return 0 if prices only decrease.
+
+### Search in Rotated Sorted Array - distinct elements
+
+1. **Binary search with sorted array:** Check `target == mid`, if not matched, then use `target > mid` to eliminate one half since both halves are sorted.
+
+2. **Binary search with rotated sorted array:** Check `target == mid`, if not matched, then identify which half is sorted using `array[start] <= array[mid]` (left sorted) or else (right sorted).
+
+3. **Elimination logic:** Go to the sorted half and check if `first_element <= target <= last_element` - if true, eliminate the unsorted half; if false, eliminate the sorted half.
+
+Search in Rotated Sorted Array II - duplicate elements
+since there are duplicates eleminates we cannot return index with binaery search we can tell does it exist or not if we need index we need to perfrom linear search
