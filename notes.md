@@ -1792,5 +1792,20 @@ Your task is to choose a day to buy and a later day to sell to maximize profit, 
 
 3. **Elimination logic:** Go to the sorted half and check if `first_element <= target <= last_element` - if true, eliminate the unsorted half; if false, eliminate the sorted half.
 
-Search in Rotated Sorted Array II - duplicate elements
-since there are duplicates eleminates we cannot return index with binaery search we can tell does it exist or not if we need index we need to perfrom linear search
+### Search in Rotated Sorted Array II 
+
+1. **Same as Problem I:** Check `target == mid`, then identify which half is sorted using `array[start] <= array[mid]`, then check if target exists in sorted half's range.
+
+2. **Handle duplicates edge case:** When `array[start] == array[mid] == array[end]`, we can't determine which half is sorted, so shrink both edges: `start++` and `end--` until this condition becomes false.
+
+3. **Time complexity:** O(log n) best case, O(n) worst case when array is filled with duplicates (e.g., `[1,1,1,1,2,1,1]` - might need to shrink n/2 elements, and since we ignore constants, n/2 = O(n)).
+
+### find the peak element
+"Peak element" here doesn’t mean the maximum of whole array, it means any element that is greater than its neighbors.
+find any one index where nums[i] > nums[i-1] and nums[i] > nums[i+1]
+
+- finding 1 peak
+If an edge element is greater than its single neighbor, it is also considered a peak
+Increasing slope: If nums[mid] < nums[mid+1], we're on an increasing slope - peak must be on the right side, search right half. Example: [1,3,5,2] at mid=1 (value 3), since 3<5, search right
+
+Decreasing slope: If nums[mid] > nums[mid+1], we're on a decreasing slope - peak is on the left side (including mid), search left half. Example: [1,5,3,2] at mid=1 (value 5), since 5>3, search left
