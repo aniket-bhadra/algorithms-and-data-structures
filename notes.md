@@ -1803,9 +1803,14 @@ Your task is to choose a day to buy and a later day to sell to maximize profit, 
 ### find the peak element
 "Peak element" here doesn’t mean the maximum of whole array, it means any element that is greater than its neighbors.
 find any one index where nums[i] > nums[i-1] and nums[i] > nums[i+1]
+If an edge element is greater than its single neighbor, it is also considered a peak.
 
-- finding 1 peak
-If an edge element is greater than its single neighbor, it is also considered a peak
-Increasing slope: If nums[mid] < nums[mid+1], we're on an increasing slope - peak must be on the right side, search right half. Example: [1,3,5,2] at mid=1 (value 3), since 3<5, search right
+- finding peak
+if nums[mid] is not peak then check-->
 
-Decreasing slope: If nums[mid] > nums[mid+1], we're on a decreasing slope - peak is on the left side (including mid), search left half. Example: [1,5,3,2] at mid=1 (value 5), since 5>3, search left
+Increasing slope: If nums[mid] < nums[mid+1], we're on an increasing slope - peak must be on the right side, search right half. Example: [1,3,5,2] at mid=1 (value 3), since 3<5, search right, s= mid+1
+
+Decreasing slope: If nums[mid] > nums[mid+1], we're on a decreasing slope - peak is on the left side (including mid), search left half. Example: [1,5,3,2] at mid=1 (value 5), since 5>3, search left, e=mid-1
+
+
+
