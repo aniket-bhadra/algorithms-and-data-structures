@@ -1631,12 +1631,9 @@ so space complexity = n + log n = O(n)
 so, For time complexity:
 log n levels of recursion. At each level, the merge operations process n/2 + n/2 then n/4 + n/4+n/4 + n/4 + n/8 + ... = n total elements being merged at every level, So total time = log n levels × n = O(n log n)
 
-# In-Place Merge Sort Complete Guide
+Balanced splits ensure that instead of all recursive calls stacking up linearly, only log n calls remain on the stack at any time due to tree height - for 30 calls, maximum 5 calls (log₂30) are stacked, preventing stack overflow and reducing space complexity from O(n) to O(log n). Quicksort uses median-of-3 to achieve this balance, giving mostly O(n log n) performance where recursive calls happen log n times, but it's not guaranteed - in worst case without balanced splits (always picking smallest/largest pivot), all 30 calls stack linearly causing O(n²) time and O(n) space with stack overflow risk. Merge sort always guarantees perfect balanced splits through exact half divisions, ensuring log n stack depth consistently, which provides guaranteed O(n log n) time and O(log n) space complexity regardless of input data.
 
-## Algorithm Overview
-**Merge Sort = "Split then Combine"**
-1. **Divide** array into single elements
-2. **Merge** sorted pairs back up until complete
+# In-Place Merge Sort Complete Guide
 
 ## Key Concepts
 
@@ -1671,17 +1668,6 @@ if (arr[mid] <= arr[rightPointer]) return;
    - `rightPointer++` → done with this position  
    - `mid++` → boundary shifted (left array grew by 1)
 
-### Loop Termination
-**Outer while loop:** `while (leftPointer <= mid && rightPointer <= right)`
-
-**Usually stops when:**
-- `rightPointer > right` → right array exhausted (most common)
-- Why? We keep moving elements from right to left, so right array shrinks
-
-**Sometimes stops when:**
-- `leftPointer > mid` → left array processed completely
-- Happens when left part has many elements already in correct order
-
 ## Recursive Execution Tree
 
 ```
@@ -1709,11 +1695,27 @@ mergeSort([5,2,4,6,1,3], 0, 5)
 - Array from `start` to `mid` is **already sorted** ✅
 - Array from `mid+1` to `end` is **already sorted** ✅
 
-**This guarantee enables:**
-- The early exit optimization check
-- The insertion-sort style merging to work correctly
-- Overall O(n log n) time complexity
+- shifting process
 
+Original: [7, 8, 9, 2, 5]
+           ^        ^
+          left     right
+
+Step 1:   [7, 8, 9, 9, 5]  // 9 → position 3
+               ↗   ↗
+
+Step 2:   [7, 8, 8, 9, 5]  // 8 → position 2  
+            ↗   ↗
+
+Step 3:   [7, 7, 8, 9, 5]  // 7 → position 1
+         ↗   ↗
+
+Final:    [2, 7, 8, 9, 5]  // Insert 2 at position 0
+
+why we need to mid++?
+
+Since we are considering there are 2 virtual arrays left and right, so suppose shifting happens, so when shifting happens we take an element from right array and put it into left array, so the left array boundary is increased by 1 and right array boundary is decreased by 1, and both array boundaries are defined by mid - for left it's the end boundary and for right it's the initial boundary, so it's important to move the mid to show that okay left stole 1 element from right so left becomes from 2 elements to 3 elements, right becomes from 2 elements to 1 element. If we don't do that then we steal element from right and put it in left, but because of that without updating mid, the last element of the left would become part of right according to the boundary marker, and this can be very dangerous since now while comparing we will compare wrong elements of left with wrong elements of right.
+That is why we MUST update the boundary marker (mid) to reflect the new sizes - when we move an element from right to left, we increment mid++ to properly reflect that the left subarray now has one more element and the right subarray has one fewer element.
 
 ## In-Place Merge Sort with Shifting/Rotation Complexity Analysis
 - **Time:** O(n² log n)
@@ -1811,6 +1813,23 @@ if nums[mid] is not peak then check-->
 Increasing slope: If nums[mid] < nums[mid+1], we're on an increasing slope - peak must be on the right side, search right half. Example: [1,3,5,2] at mid=1 (value 3), since 3<5, search right, s= mid+1
 
 Decreasing slope: If nums[mid] > nums[mid+1], we're on a decreasing slope - peak is on the left side (including mid), search left half. Example: [1,5,3,2] at mid=1 (value 5), since 5>3, search left, e=mid-1
+
+### valid anagram
+
+## Time Complexity - ✅
+- Creating hashmap from string: O(n)
+- Matching with second string: O(n) 
+- Searching in hashmap: O(1)
+- **Total: O(2n) = O(n)** ✅
+
+## Space Complexity -✅
+
+**If string allows only 26 English characters:**
+- **O(1)** - Even with 10 million character string, you'll always have maximum 26 keys
+- Space doesn't increase when input increases, it's always within 26 keys bound
+
+**If string allows all Unicode characters:**
+- **O(n)** - With input number, keys we're storing also get increased (worst case: all unique characters)
 
 
 
