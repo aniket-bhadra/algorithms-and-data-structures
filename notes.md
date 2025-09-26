@@ -1831,5 +1831,31 @@ Decreasing slope: If nums[mid] > nums[mid+1], we're on a decreasing slope - peak
 **If string allows all Unicode characters:**
 - **O(n)** - With input number, keys we're storing also get increased (worst case: all unique characters)
 
+### lower bound,  upper bound
+Lower bound - array[mid] >= target or target <= array[mid]
+Upper bound - array[mid] > target or target < array[mid]
 
+### how lower bound solution works in - "Search Insert Position" Q?
 
+Lower bound means: return the first index where arr[i] >= target.
+
+If arr[i] === target, you get the exact index of the target.
+If arr[i] > target, you get 1st the index where the target can be inserted.
+
+- In lower bound, the ans variable either gets the index which matches the target, or the first index which is bigger than the target. That is why it works.
+basically whichever index is the 1st greater than target, that is index where we insert the element,
+now it can be 1st greater index or index where element equal to target.
+
+## Floor/Ceil in Sorted Array
+Floor: The largest element ≤ target
+Ceil: The smallest element ≥ target
+
+**Question:** How does binary search give us floor and ceil when target does not exist?
+
+**Answer:** When target doesn't exist, binary search keeps dividing the search space until s>e. During this process: when `target > array[mid]`, we move right and `array[mid]` becomes our floor candidate (largest value smaller than target); when `target < array[mid]`, we move left and `array[mid]` becomes our ceil candidate (smallest value larger than target). 
+When binary search ends (s>e), s always points to the smallest number greater than target (ceil) and e always points to the largest number smaller than target (floor).
+
+**Binary Search Termination:**
+In binary search, when target is not found and search ends with s>e, s always points to the element which is the first number greater than target, and e points to the last number smaller than target.
+
+**Lower and Upper Bound:** For lower bound, if we modify the search condition to `if(target <= array[mid])` and return `s` - this gives first occurrence if target exists, or first greater element if not. For upper bound, use `if(target < array[mid])` and return `s` - this gives first element which is greater than target.
