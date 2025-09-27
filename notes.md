@@ -1497,7 +1497,10 @@ Multiplier: 10÷4 = 2.5×
 for merge sort, the space complexity is O(n) due to the auxiliary arrays needed for merging, and the call stack is O(log n), but the dominant term is O(n)
 That's why Quick Sort is O(n²) and Merge Sort is O(n) space!
 
+### summary
+here in quicksort algorithm in worst case space complexity is O(n²), and it is because in worst case with completely unbalanced splits the recursion depth is O(n) and at each level we create arrays totaling O(n) elements, leading to O(n²) total space. here n² means it does not mean if array length=8 exactly 64 elements are created; here n² means when input grows the total number of elements created is roughly n², not exactly n², but close to it. in quick sort when unbalanced partitions happen, all the recursive calls happen one after another without reusing space from previous calls, which is why the total space used can be as high as n² in the worst case.
 
+in merge sort algorithm in worst case space is O(n), and it does not mean exactly n elements are created at once. it may create total n + n/2 elements, or n + n/2 + n/4 elements, which adds up to about 2n, so O(n) when we ignore the smaller terms. here we only merge one level at a time and can reuse space, which is why the total space used is around n or a little more, but still O(n).
 ### print subarray with maximum subarray sum
 
 We start from index 0, assuming the best subarray starts and ends there: `start = end = tempStart = 0`. From `i = 1`, we check:
