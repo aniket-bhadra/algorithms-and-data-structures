@@ -1159,18 +1159,7 @@ that is why O(n)
 **Average case:** O(n log n) - log n recursion levels × n loop work per level
 
 ## Space Complexity Analysis:
-**Solution 1:** O(n) total
-- Arrays: O(n) + Call stack: O(n) worst case / O(log n) average case = O(n)
-
-**Solution 2:** O(log n) total  
-- Arrays: O(1) + Call stack: O(log n) = O(log n)
-
-## Key Insight - Why Solution 1 is O(n) not O(n²):
-In each level there are 2 arrays created but it is not we do level1 total array + level2 total array + level3 total array.
-
-When level 1 in call stack in that case only n elements are using space. When level 2, recursive call increases but still n elements are using. Level 3 recursive call increases more, but still n elements are using so it is not that we add all n, since when level 2 takes n elements space it automatically replaces level 1's n space, when level 3 multiple recursive calls comes still the space taken by all recursive calls is n and that n replaces level 2's n space that is why it is always n space.
-
-In second solution no new array is created in recursive levels so it is in place O(1) but the call stack depth is logn so second solution is logn space.
+Space complexity: average O(n), worst-case O(n²).
 
 ### Hybrid QuickSort
 
@@ -1443,6 +1432,71 @@ The intelligent pivot selection and insertion sort optimization make the worst c
 **a.** Makes the quick sort in-place so no new array is created so O(1) - that is done by those low, high and partition algorithm
 
 **b.** Creates balanced splits so that recursive call levels reduce roughly by half, so time complexity becomes O(n log n) from O(n²) and space becomes O(log n) due to call stack space, and this is done by those intelligent selection of pivot median-of-three
+
+### Quick sort vs Merge sort
+
+**Quick Sort Process:** In Quick Sort, we work with the entire array in each recursive call and select a pivot element within that array. Based on this pivot, we partition the array by placing elements smaller than the pivot on the left side and elements greater than the pivot on the right side. This partitioning happens first in each recursive call - we sort/arrange the elements relative to the pivot, then recursively process the left and right subarrays. The key issue is that since we partition first (around pivot) and then divide, the recursive depth depends entirely on how well the pivot splits the array. Even with techniques like median-of-three pivot selection, there's always a possibility of getting unbalanced splits where most elements end up on one side. In the worst case, all recursive calls could stack up simultaneously in the call stack, creating a risk of stack overflow with O(n) recursive calls, and since each call performs O(n) work for partitioning, this leads to O(n²) time complexity.
+
+**Merge Sort Process:** In Merge Sort, we take a completely different approach by immediately dividing the array in half without doing any sorting first. We keep dividing recursively until each subarray has length ≤ 1, then we start the merging process from bottom to top. In Merge Sort, we keep splitting evenly in each recursive call until it becomes ≤ 1. Since now both halves have ≤ 1, we start merging. When array length equals 1, it means it's already sorted, so we merge these already sorted pieces and return to the half that called us. Similarly, we take the other half and keep dividing until it becomes ≤ 1, so means both half is already sorted so we merge it then we return to who called us. now we have both halves are sorted arrays, then again we merge them. So always we divide then sort. During merging, we combine two sorted subarrays into one larger sorted array. Since we divide first and sort later, the recursive depth is always guaranteed to be O(log n) because we're always splitting the array exactly in half. The call stack never risks overflow because the division is predictable and balanced - we always have log n levels of recursion regardless of the input data.
+
+**Key Visualization:** Picture Quick Sort as "arrange then divide" - you organize around a pivot first, which might create unbalanced splits, leading to deeper recursion. Picture Merge Sort as "divide then sort" - you split evenly first (guaranteed balanced), then merge sorted pieces together, ensuring predictable O(log n) depth. This fundamental difference in approach (arrange-first vs divide-first) determines why Quick Sort can degrade to O(n²) with O(n) stack depth in worst cases, while Merge Sort maintains O(n log n) with guaranteed O(log n) stack depth.
+
+
+**Quick Sort (with new arrays with highly unbalanced partitions) space complexity:**
+
+**Worst case:** O(n²) because if we take 16 length array reverse sorted, total space at deepest moment: 16 + 15 + 14 + 13 + 12 + 11 + 10 + 9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 136 elements. Original array was 16 elements. Maximum space used = 136 elements = 8.5 × n. But if we take 50M length array reverse sorted then at deepest level this multiplier will reach close to n/2, that is worst case quick sort space complexity is O(n²) for arrays + O(n) callstack = O(n²).
+
+callstack = O(n), n-1 recursive calls will happen and at worst case highly unbalanced reversed sorted array all n-1 recursive calls go to callstack at same time that is why O(n) call stack.
+
+**Average case:** O(n) since 8.5×n = O(n) since we ignore constants, so O(n) + O(log n) for callstack = O(n) for average case.
+
+if balanced partitions happen then n-1 recursive calls will not go at same time, that is why in avg case balanced split it is logn.
+
+**For in-place partitioning quicksort:**
+
+**Worst case:** Array space is O(1) + O(n) callstack = O(n)
+
+**Average case:** Array space is O(1) + O(log n) callstack = O(log n)
+
+
+In merge sort also n-1 recursive calls will happen but difference is all of these n-1 calls will never in any situation go to callstack at same time. For 30 elements only 5 will go to callstack at same time, for 50M elements only 26 recursive calls go to callstack at same time, so callstack depth will always be log n in merge sort. In each recursive call we will create subarrays.
+
+### space complexity
+
+**Short array: [4,3,2,1]**
+
+**MERGE SORT:**
+```
+Maximum: [4,3,2,1] + temporary arrays = ~8 elements  
+Multiplier: 8÷4 = 2×
+```
+**QUICK SORT:**
+```
+Arrays: [4,3,2,1] + [3,2,1] + [2,1] + [1] = 4+3+2+1 = 10 elements
+Multiplier: 10÷4 = 2.5×
+```
+
+**For different sizes:**
+
+**100 elements:**
+- Merge Sort: ~200 elements → **2× multiplier**
+- Quick Sort: 100+99+98+...+1 = 5,050 elements → **50.5× multiplier**
+
+**1K elements:**
+- Merge Sort: ~2000 elements → **2× multiplier**
+- Quick Sort: 1000+999+998+...+1 = 500,500 elements → **500.5× multiplier**  
+
+**50M elements:**
+- Merge Sort: ~100M elements → **2× multiplier**
+- Quick Sort: 50M+49M+48M+...+1 = ~1.25×10¹⁵ elements → **25M× multiplier**
+
+**Key Point:**
+- **Merge Sort:** Multiplier stays fixed at **~2×**, so we ignore constant and get **O(n)**
+- **Quick Sort:** Multiplier keeps increasing (2.5× → 50.5× → 500.5× → 25M×) until it reaches **n/2** (which is the maximum possible), making it **O(n²)**
+
+for merge sort, the space complexity is O(n) due to the auxiliary arrays needed for merging, and the call stack is O(log n), but the dominant term is O(n)
+That's why Quick Sort is O(n²) and Merge Sort is O(n) space!
+
 
 ### print subarray with maximum subarray sum
 
