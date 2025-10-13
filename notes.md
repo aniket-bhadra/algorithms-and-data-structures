@@ -1784,6 +1784,65 @@ That is why we MUST update the boundary marker (mid) to reflect the new sizes - 
 ### Key Insight
 When implementing in-place merge sort with shifting/rotation, it's always O(n² log n) because **you cannot achieve a true in-place merge sort with O(n log n) time complexity and O(1) space complexity.**
 
+in-place merging of two sorted arrays without extra space requires atleast O(n²) time, which is why true O(1) space, O(n log n) time merge sort is impossible.
+
+The LeetCode problem is a special case because in the nums1 array, empty slots are given, that is why we are able to do merge two sorted array in O(n) time and O(1) space, 
+
+General in-place merge (two random arrays) [1,2,3] and [2,5,6]
+where NO extra space available
+To merge in-place, you must shift elements to make room, so we need to insert and shift:
+Every insertion requires shifting → O(n) shifts per element
+so, Repeat for each element → O(n²) total
+
+# In-Place Quick Sort vs Merge Sort: Key Differences
+
+Both Quick Sort and Merge Sort divide the array until length <= 1, but they approach sorting in opposite ways.
+
+## Merge Sort: Divide First, Sort Later
+In Merge Sort, we **always divide first, then sort and merge**. This means:
+- We split the array into halves repeatedly
+- Once we reach length <= 1, we start merging back up
+- Since we always divide in the middle, we're **guaranteed** logn recursive depth
+- However, the merge function takes O(n²) time due to the in-place shifting
+- **Overall complexity: O(n² logn)**
+
+## Quick Sort: Sort First, Divide Later  
+In Quick Sort, we **first arrange/sort elements around a pivot, then divide**. This means:
+- We partition the array first (arranging elements around pivot)
+- Then we divide at the pivot point
+- Since the pivot position depends on the data, we're **not guaranteed** it will be in the middle
+- Even with median-of-3, we can't guarantee the pivot always hits the middle
+- The partition function takes O(n) time
+- **Overall complexity: O(n²)** in worst case
+
+## Key Takeaway
+- **Merge Sort:** Divide → Divide → Divide → Sort → Merge → Merge
+- **Quick Sort:** Sort → Divide → Sort → Divide → Sort → Divide
+
+
+**QuickSort Worst Case:**
+- n=4 => 10 ≈ 4×4/2 = 8 (close enough with overhead)
+- n=8 => 36 ≈ 8×8/2 = 32 (close enough)
+- Pattern: **n×n/2** => (1/2)×n²
+- Drop the constant (1/2): **O(n²)** 
+- **O(n²) + O(n) (due to call stack depth in worst case) ==> O(n²)** ✅
+
+**MergeSort Worst Case:**
+- n=4 => 6 ≈ 4+2
+- n=8 => 10 ≈ 8+2
+- Pattern: **n  + constant**
+- Drop lower order terms and constants: **O(n)** ✅
+- **O(n) + O(log n) (due to call stack) ==> O(n)** ✅
+
+Here **n + small overhead**: This constant doesn't scale with n, it stays small. So it remains **O(n)**, not O(2n) → O(n).
+
+At small n, constants can make (O(n)) appear larger than (O(n^2)).
+As n grows, the **power of n dominates** constants.
+So (O(n)) stays linear, (O(n^2)) eventually overtakes—it grows quadratically.
+
+Because merge sort's call stack is always log(n), that's the main reason the array-created space stays close to O(n).
+In quick sort's worst case, the call stack is O(n), and that's the main reason the array-created space close to O(n²).
+So the call stack doesn't only influence the function memory in the stack, but also directly impacts the total arrays created throughout recursion. so more call stack levels = more arrays allocated = more total space used.
 ## Standard Sorting Algorithms Comparison
 
 ### Standard Merge Sort
